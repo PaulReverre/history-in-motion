@@ -131,6 +131,7 @@ function updateMode(next) {
   $('switch').setAttribute('aria-pressed',split);
   $('archive').setAttribute('aria-pressed',original);
   $('seek').disabled=original;
+  $('error').hidden=original || !film.error;
   const d=collection[showing];
   $('caption').textContent=original?d.alt:tour?d.summary:d.imagined;
   $('method').textContent=original?d.credit:description(d);
@@ -163,7 +164,7 @@ function run(n, nextMode='motion'){
   $('chapters').hidden=!tour;
   Array.from($('chapters').children).forEach((b,i)=>b.setAttribute('aria-current',i===showing));
   $('still').src=photo(d);$('still').alt=d.alt;
-  $('wipe').value=50;wipe();
+  $('wipe').value=50;syncDivider();
   $('elapsed').textContent='0:00';$('duration').textContent='0:00';
   film.poster=photo(d);
   film.setAttribute('aria-label','AI-generated reconstruction of '+d.title);
@@ -186,7 +187,7 @@ function closeViewer(){
   film.pause();$('screen').classList.remove('focus');updateFullscreen();cinema.close();lock();
   if(index!==showing)choose(showing);
 }
-function wipe(){
+function syncDivider(){
   $('projection').style.setProperty('--at',$('wipe').value+'%');
   $('wipe').setAttribute('aria-valuetext',$('wipe').value+'% original');
 }
@@ -228,7 +229,7 @@ $('toggle').onclick=$('replay').onclick=film.onclick=toggleFilm;
 $('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1);
 $('switch').onclick=()=>updateMode(mode==='split'?'motion':'split');
 $('archive').onclick=()=>updateMode(mode==='original'?'motion':'original');
-$('wipe').oninput=wipe;
+$('wipe').oninput=syncDivider;
 $('seek').oninput=()=>{if(Number.isFinite(film.duration)){film.currentTime=film.duration*Number($('seek').value)/1000;progress();}};
 film.onloadedmetadata=()=>{film.playbackRate=tour ? .55 : 1;progress();};
 film.ontimeupdate=progress;
@@ -240,7 +241,7 @@ film.onended=()=>{
 film.onerror=()=>{
   if(!cinema.open)return;
   $('error').textContent='The film could not load. Select Original to see the photograph or move to another exhibit.';
-  $('error').hidden=false;updateTransport();
+  $('error').hidden=mode==='original';updateTransport();
 };
 window.addEventListener('keydown',e=>{
   if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || panel.open || e.target.tagName==='INPUT') return;

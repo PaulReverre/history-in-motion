@@ -227,3 +227,23 @@ summary{cursor:pointer;font-size:14px;font-weight:500}
 @media (max-width:360px){.actions{gap:11px}.actions .primary{padding:0 12px;gap:7px}.actions button{font-size:12px}}
 @media (min-width:391px) and (max-width:425px){.actions{gap:16px}.actions .primary{padding:0 16px}}
 #movie:focus{outline-offset:-4px}
+@media(min-width:761px){
+ #photograph img[src$="/american-gothic.jpg"]{width:76%;left:auto;object-position:50% 64%!important;mask-image:linear-gradient(90deg,transparent,black 32%)}
+ #photograph img[src$="/little-spinner.jpg"]{width:83%;left:auto;mask-image:linear-gradient(90deg,transparent,black 22%)}
+}
+@media(max-width:364px){
+ #documentary{font-size:0;width:36px;padding:0}
+ #documentary [data-icon]{display:block;margin:0;width:18px;height:18px}
+ .actions{gap:9px;justify-content:space-between}
+ .actions .primary{font-size:11.5px}
+ .locale{font-size:9px;gap:7px}
+ .wordmark{font-size:20px}
+}
+@media(max-width:760px){
+ #photograph img{mask-image:linear-gradient(180deg,black 74%,transparent 100%)}
+ .locale{color:#ffe4bb;text-shadow:0 1px 5px #090806}
+}
+@media(min-width:365px) and (max-width:419px){
+ #documentary [data-icon]{display:none}
+ .wordmark{font-size:21px}
+}
