@@ -1,259 +1,263 @@
 'use strict';
-const $ = id => document.getElementById(id);
-const ico = name => icons[name];
-const pad = n => String(n).padStart(2, '0');
-const count = collection.length;
-const photo = (d, suffix = '.jpg') => 'media/' + d.slug + suffix;
-const description = d => d.method === 'wan' ? 'Wan 2.2' : d.method === 'sequence' ? 'RIFE 4.9 · interpolated poses' : d.method === 'composite' ? 'Wan 2.2 · composite' : 'RIFE 4.9 · guided animation';
-const label = d => d.year + ' · ' + d.title;
-const panel = $('panel'), cinema = $('cinema'), film = $('movie'), rail = $('rail');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let index = 0, showing = 0, tour = false, mode = 'motion', resumeOriginal = false;
-let request = 0;
-document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = ico(el.dataset.icon));
-function fromHash() {
-  return Math.max(0, collection.findIndex(d => d.slug === location.hash.slice(1)));
+const $=id=>document.getElementById(id);
+const ico=name=>icons[name]||'';
+const fillFrame='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 12H3m3-3-3 3 3 3m10-3h5m-3-3 3 3-3 3"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const panel=$('panel'), screenEl=$('screen'), video=$('movie'), rail=$('rail'), seek=$('seek');
+const count=collection.length;
+const films=collection.map((d,i)=>d.video?i:-1).filter(i=>i>=0);
+const versions=[...document.querySelectorAll('[data-view]')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const labels=['Photorealism','Historical fidelity','Motion realism','Temporal consistency','Visual quality'];
+const site='https://paulreverre.github.io/history-in-motion/';
+let index, item, view='film', pair=false, tour=false, cover=false, failure=false, serial=0, start, toast;
+for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=ico(el.dataset.icon);
+const title=d=>d.year+' · '+d.title;
+const yearLabel=d=>d.year===1936?'<small>'+(d.slug==='jesse-owens'?'Aug':'Mar')+'</small> '+d.year:d.year;
+const thumb=d=>'<img src="'+d.thumb+'" style="object-position:'+d.focus+'" alt="">';
+function fromHash(){
+  const slug=location.hash.slice(1);
+  const n=collection.findIndex(d=>d.slug===slug||d.id===slug);
+  return n>=0?n:collection.findIndex(d=>d.slug==='first-flight');
 }
-function thumbnail(d) {
-  return '<img src="' + photo(d, '-thumb.jpg') + '" alt="" style="object-position:' + d.focus + '">';
+rail.innerHTML=collection.map(d=>'<button class="thumb" title="'+d.title+'" aria-label="'+title(d)+'"><span class="ruler"></span><time>'+yearLabel(d)+'</time><span class="frame">'+thumb(d)+'</span></button>').join('');
+function announcement(msg){
+  $('status').textContent=msg;
+  clearTimeout(toast);toast=setTimeout(()=>$('status').textContent='',2300);
 }
-rail.innerHTML = collection.map((d,i) => '<button class="thumb" title="' + d.title + '" aria-label="' + label(d) + '"><figure>' + thumbnail(d) + '</figure><span>' + d.year + '</span></button>').join('');
-function choose(n, update = true) {
-  index = (n + count) % count;
-  const d = collection[index];
-  if (update && location.hash !== '#' + d.slug) history.replaceState(null, '', '#' + d.slug);
-  document.title = d.title + ' · History in Motion';
-  $('number').textContent = pad(index + 1);
-  $('copy').innerHTML = '<div class="'+(update?'incoming':'')+'"><div class="locale caps"><b>' + d.year + '</b><span></span>' + d.location + '</div><h1 class="' + (d.title.length>14?'long':'') + '">' + d.title + '</h1><p class="byline">' + d.credit + '</p></div>';
-  const wrap = $('photograph');
-  const url = photo(d), current = ++request;
-  function position(img) {
-    img.style.objectPosition = d.focus;
-    img.style.setProperty('--mobile',d.focus.split(' ')[0]);
-    img.alt = d.alt;
+function setPressed(button,active){button.setAttribute('aria-pressed',String(active));}
+function track(instant=false){
+  const target=rail.children[index];
+  if(rail.scrollWidth<=rail.clientWidth)return;
+  rail.scrollTo({left:target.offsetLeft-(rail.clientWidth-target.offsetWidth)/2,behavior:instant||reduced.matches?'instant':'smooth'});
+}
+function isFull(){return document.fullscreenElement===screenEl||screenEl.classList.contains('focus');}
+function clock(t){return '0:'+pad(Math.floor(t||0));}
+function progress(){
+  const dur=video.duration;
+  $('duration').textContent=clock(isFinite(dur)?dur:0);
+  $('elapsed').textContent=clock(video.currentTime);
+  if(!isFinite(dur)||!dur){seek.value=0;seek.style.setProperty('--pct','0%');return;}
+  const p=video.currentTime/dur;
+  seek.value=Math.round(p*1000);
+  seek.style.setProperty('--pct',p*100+'%');
+  seek.setAttribute('aria-valuetext',video.currentTime.toFixed(1)+' of '+dur.toFixed(1)+' seconds');
+}
+function transport(){
+  const running=!video.paused&&!video.ended;
+  const replay=video.ended&&!running;
+  $('play').innerHTML=ico(running?'pause':replay?'arrow-counter-clockwise':'play');
+  $('play').setAttribute('aria-label',running?'Pause film':replay?'Replay film':'Play film');
+  $('play').title=$('play').getAttribute('aria-label');
+}
+function draw(){
+  const moving=view==='film'&&!!item.video;
+  const archive=view==='archive';
+  if(!moving&&!video.paused)video.pause();
+  $('archiveView').hidden=!archive&&!pair;
+  $('newView').hidden=archive;
+  $('colour').hidden=moving;
+  video.hidden=!moving;
+  $('badge').textContent=moving?'AI reconstruction':'AI colour study';
+  $('switcher').hidden=tour;
+  $('compare').hidden=tour||(!item.video&&!item.stillPath);
+  setPressed($('compare'),pair);
+  $('compare').setAttribute('aria-label',pair?'End comparison':'Compare with original');
+  $('scrub').hidden=!moving;
+  $('endTour').hidden=$('docStatus').hidden=!tour;
+  $('docStatus').textContent=tour?'AI film · '+pad(films.indexOf(index)+1)+' / '+pad(films.length):'';
+  screenEl.classList.toggle('tour',tour);
+  screenEl.classList.toggle('paired',pair);
+  screenEl.classList.toggle('static',!moving);
+  screenEl.classList.toggle('playable',moving&&!failure);
+  screenEl.classList.toggle('cover',cover&&!archive&&!pair&&!tour);
+  screenEl.style.setProperty('--height',screenEl.clientHeight+'px');
+  $('fit').hidden=pair||archive||isFull()||tour;
+  $('fit').title=cover?'Show entire frame':'Fill viewer';
+  $('fit').setAttribute('aria-label',$('fit').title);
+  setPressed($('fit'),cover);
+  $('fit').innerHTML=cover?ico('frame-corners'):fillFrame;
+  $('fullCaption').hidden=!isFull()||!tour;
+  $('fullCaption').innerHTML='<span>'+title(item)+' · '+item.summary+'</span>';
+  $('expand').innerHTML=ico(isFull()?'arrows-in-simple':'arrows-out-simple');
+  $('expand').setAttribute('aria-label',isFull()?'Exit fullscreen':'Fullscreen');
+  $('expand').title=$('expand').getAttribute('aria-label');
+  $('error').hidden=!moving||!failure;
+  $('error').textContent=failure?'The film could not load. Choose Original or open the film in Read more.':'';
+  setPressed($('documentary'),tour);
+  $('documentary').title=tour?'End documentary':'Play all '+films.length+' films';
+  for(const b of versions){
+    b.hidden=(b.dataset.view==='film'&&!item.video)||(b.dataset.view==='colour'&&!item.stillPath);
+    setPressed(b,b.dataset.view===view);
   }
-  if (wrap.lastElementChild.getAttribute('src') === url) position(wrap.lastElementChild);
-  else {
-    const image = new Image();
-    position(image);
-    image.onload = () => {
-      if (request !== current) return;
-      image.className = 'incoming';
-      wrap.append(image);
-      while (wrap.childElementCount>2) wrap.firstElementChild.remove();
-      setTimeout(() => { if (wrap.lastElementChild===image && wrap.childElementCount>1) wrap.firstElementChild.remove(); },550);
-    };
-    image.onerror = () => { if (!image.src.endsWith('-thumb.jpg')) image.src=photo(d,'-thumb.jpg'); };
-    image.src = url;
-  }
-  Array.from(rail.children).forEach((b,i) => b.setAttribute('aria-current',String(index===i)));
-  const target = rail.children[index];
-  if(rail.scrollWidth > rail.clientWidth) rail.scrollTo({left:target.offsetLeft - (rail.clientWidth-target.offsetWidth)/2,behavior:reduced.matches || !update?'instant':'smooth'});
+  progress();transport();
 }
-Array.from(rail.children).forEach((button,i) => button.onclick = () => choose(i));
-$('prev').onclick = () => choose(index-1);
-$('next').onclick = () => choose(index+1);
-window.addEventListener('hashchange',() => { closeViewer(); panel.close(); choose(fromHash(),false); });
-let start;
-document.querySelector('.hero').addEventListener('touchstart',e => {
-  start = e.touches.length===1 ? e.touches[0] : null;
+async function playFilm(){
+  const ticket=serial;
+  if(video.ended)video.currentTime=0;
+  try{await video.play();}
+  catch(e){if(ticket===serial&&view==='film'&&e.name!=='AbortError')announcement('Use Play to resume the film.');}
+}
+function choose(n,{replace=true,mode='film',autoplay=false,keepPair=false}={}){
+  serial++;video.pause();
+  index=(n+count)%count;item=collection[index];failure=false;
+  view=mode==='film'&&!item.video?'colour':mode;
+  if(view==='colour'&&!item.stillPath)view='archive';
+  pair=keepPair&&view!=='archive';
+  cover=item.slug==='first-flight'&&!tour;
+  if(replace&&location.hash!=='#'+item.slug)history.replaceState(null,'','#'+item.slug);
+  document.title=item.title+' · History in Motion';
+  $('number').textContent=pad(index+1);
+  $('date').textContent=item.date;
+  $('place').textContent=item.location;
+  $('title').textContent=item.title;
+  $('caption').textContent=item.summary;
+  $('still').src=item.photo;$('still').alt=item.alt;
+  $('colour').alt='AI colour study. '+item.alt;
+  if(item.stillPath)$('colour').src=item.stillPath;else $('colour').removeAttribute('src');
+  screenEl.style.setProperty('--focus',item.focus);
+  $('archiveView').style.setProperty('--backdrop','url("'+item.photo+'")');
+  const bw=['little-spinner','omaha-beach','nagasaki'].includes(item.slug);
+  $('newView').style.setProperty('--backdrop','url("'+(item.stillPath||item.photo)+'")');
+  video.removeAttribute('poster');video.removeAttribute('src');
+  video.setAttribute('aria-label',item.title+' · Silent AI reconstruction');
+  if(item.video){
+    if(!bw&&item.stillPath)video.poster=item.stillPath;else video.poster=item.photo;
+    video.src=item.video;
+  }
+  video.load();
+  [...rail.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+  track(!replace);
+  draw();
+  if(view==='film'&&autoplay)playFilm();
+}
+function manual(n){
+  const keep=view==='archive'?'archive':view==='colour'&&item.video?'colour':'film';
+  const autoplay=!video.paused&&view==='film';
+  if(tour){tour=false;choose(n,{autoplay});return;}
+  choose(n,{mode:keep,autoplay,keepPair:pair});
+}
+function step(dir){
+  if(tour){const i=films.indexOf(index);choose(films[(i+dir+films.length)%films.length],{autoplay:true});}
+  else manual(index+dir);
+}
+function togglePlay(){if(video.paused)playFilm();else video.pause();}
+function display(mode){
+  if(mode==='archive')pair=false;
+  view=mode;draw();if(view==='film')playFilm();
+}
+function togglePair(){
+  if(tour)return;
+  if(view==='archive')view=item.stillPath?'colour':'film';
+  pair=!pair;draw();
+}
+function stopTour(){tour=false;video.pause();draw();}
+function documentary(){
+  if(tour){stopTour();return;}
+  tour=true;choose(films[0],{autoplay:true});
+  announcement('Playing all '+films.length+' AI films in chronological order.');
+}
+async function expand(){
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if(screenEl.classList.contains('focus'))screenEl.classList.remove('focus');
+  else{
+    try{await screenEl.requestFullscreen();}
+    catch{screenEl.classList.add('focus');}
+  }
+  draw();
+}
+[...rail.children].forEach((b,i)=>b.onclick=()=>manual(i));
+for(const b of versions)b.onclick=()=>display(b.dataset.view);
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('fit').onclick=()=>{cover=!cover;draw();};
+$('expand').onclick=expand;
+$('play').onclick=video.onclick=togglePlay;
+$('compare').onclick=togglePair;
+$('documentary').onclick=documentary;
+$('endTour').onclick=stopTour;
+seek.oninput=()=>{if(Number.isFinite(video.duration)){video.currentTime=video.duration*Number(seek.value)/1000;progress();}};
+video.ontimeupdate=video.onloadedmetadata=video.ondurationchange=progress;
+video.onpause=video.onplay=transport;
+video.onended=()=>{
+  if(tour){
+    const next=films[films.indexOf(index)+1];
+    if(next!==undefined){choose(next,{autoplay:true});return;}
+    stopTour();announcement('End of the documentary.');
+  }
+  transport();
+};
+video.onerror=()=>{if(video.error&&video.hasAttribute('src')){failure=true;tour=false;draw();}};
+document.addEventListener('fullscreenchange',draw);
+window.addEventListener('resize',()=>{track(true);screenEl.style.setProperty('--height',screenEl.clientHeight+'px');});
+window.addEventListener('hashchange',()=>{panel.close();tour=false;choose(fromHash(),{replace:false});});
+$('projection').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
+$('projection').addEventListener('touchend',e=>{
+ if(!start||e.touches.length)return;
+ const p=e.changedTouches[0],dx=p.clientX-start.clientX;
+ if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(p.clientY-start.clientY)*1.8)step(dx<0?1:-1);
+ start=null;
 },{passive:true});
-document.querySelector('.hero').addEventListener('touchend',e => {
-  if(!start || e.touches.length) return;
-  const p=e.changedTouches[0], dx=p.clientX-start.clientX;
-  if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(p.clientY-start.clientY)*1.8) choose(index+(dx<0?1:-1));
-  start=null;
-},{passive:true});
-function lock() {document.body.classList.toggle('dialog-open',panel.open || cinema.open);}
-function openPanel(type, name, html) {
-  panel.className=type;
+function link(url,text){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+text+' ↗</a>';}
+function openPanel(name,title,body,grid=false){
+  video.pause();
+  panel.classList.toggle('grid',grid);
   $('panelName').textContent=name;
-  $('panelBody').innerHTML=html;
-  if(!panel.open) panel.showModal();
+  $('panelBody').innerHTML='<h2 id="panelTitle">'+title+'</h2>'+body;
+  if(!panel.open)panel.showModal();
   panel.scrollTop=0;
   $('dismiss').focus({preventScroll:true});
-  lock();
 }
-function link(url,label) {
-  return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' '+ico('arrow-up-right')+'</a>';
+function showCollection(){
+  const cards=collection.map((d,i)=>'<button aria-current="'+(index===i)+'">'+thumb(d)+'<small>'+d.date+'</small>'+d.title+'</button>').join('');
+  openPanel('Collection · 1857 – 1968','Ten photographs','<div class="grid-list">'+cards+'</div>',true);
+  document.querySelectorAll('.grid-list button').forEach((b,i)=>b.onclick=()=>{panel.close();manual(i);});
 }
-function section(t) {return '<h3 class="caps">'+t+'</h3>';}
-$('dismiss').onclick=() => panel.close();
-panel.addEventListener('close', lock);
-panel.onclick=e => {if(e.target===panel && e.clientX < panel.getBoundingClientRect().left) panel.close();};
-$('menu').onclick=() => {
-  openPanel('menu','History in Motion','<h2 id="panelTitle">Museum</h2>'+['Collection','Exhibit notes','About'].map(t=>'<button class="menu-link">'+t+ico('arrow-right')+'</button>').join(''));
-  panel.querySelectorAll('.menu-link').forEach((b,n)=>b.onclick=()=>[$('collection'),$('notes'),$('about')][n].click());
-};
-$('collection').onclick=() => {
-  const cards=collection.map((d,i)=>'<button aria-current="'+(index===i)+'">'+thumbnail(d)+'<span class="caps">'+pad(i+1)+' / '+d.year+'</span>'+d.title+'</button>').join('');
-  openPanel('grid','Collection · 1856 – 1968','<h2 id="panelTitle">Ten photographs</h2><p class="fine"><a href="pilot/index.html">Explore three new colour studies '+ico('arrow-right')+'</a></p><div class="grid-list">'+cards+'</div>');
-  panel.querySelectorAll('.grid-list button').forEach((b,i)=>b.onclick=()=>{choose(i);panel.close();});
-};
-$('about').onclick=() => {
-  openPanel('about','About the exhibition','<h2 id="panelTitle">History <i>in</i> Motion</h2>'+
-    '<p class="intro">What happened in the seconds after the shutter closed?</p><p>These ten photographs span 112 years, from a ship off Normandy to the view from Apollo 8. The exhibition pairs each surviving image with a short, silent AI reconstruction.</p>'+
-    '<p class="fine"><a href="pilot/index.html">Three colour studies · First Flight, Migrant Mother &amp; Earthrise '+ico('arrow-right')+'</a></p>'+
-    section('How to look')+'<p>Start with the photograph. Read the exhibit notes for the historical record, then play the imagined scene. In the viewer, choose Compare and drag the divider across the frame. Original shows the complete photograph, including all twelve panels of Muybridge’s card.</p>'+
-    section('What the camera recorded')+'<p>The opening images are crops of archival scans. Each film is an interpretation. Movement, timing and changes in detail are synthetic. No clip is historical footage. The exhibit notes identify the model, the source and the choices made for each reconstruction.</p>'+
-    section('The screening')+'<p>Documentary mode plays every film once in chronological order at a slower pace, with short captions. Two exhibits depict the Second World War, including the bombing of Nagasaki.</p>'+
-    '<div class="panel-actions"><button class="primary" id="screening">'+ico('play')+'Start documentary</button></div>'+
-    section('Sources and navigation')+'<p class="fine">The selection begins with Wikipedia’s list of significant photographs. Each exhibit links to its archival sources. Use the arrow keys to move, Space to play or pause, F for fullscreen and Escape to exit.</p>'+
-    '<p class="fine">'+link('https://en.wikipedia.org/wiki/List_of_photographs_considered_the_most_important','Selection index')+link('https://github.com/PaulReverre/history-in-motion','Project and credits')+'</p>');
-  $('screening').onclick=()=>openViewer(0,true);
-};
-$('notes').onclick=() => {
-  const d=collection[index];
-  openPanel('notes','Exhibit '+pad(index+1)+' / 10','<h2 id="panelTitle">'+d.title+'</h2><p class="fine">'+d.credit+' · '+d.date+'<br>'+d.location+'</p>'+
-    '<button class="original" id="showOriginal" aria-label="View full original photograph"><img src="'+photo(d)+'" alt="'+d.alt+'"></button><p class="fine"><i>'+d.catalogue+'</i><br>'+d.by+'</p>'+
-    '<p class="intro">'+d.summary+'</p>'+(d.slug==='earthrise'?'<p class="fine"><a href="pilot/index.html#earthrise">View the new colour study '+ico('arrow-right')+'</a></p>':'')+section('Historical record')+'<p>'+d.story+'</p>'+
-    section('Imagined motion')+'<p>'+d.imagined+'</p><p class="fine">AI-generated reconstruction · '+description(d)+'</p>'+
-    '<div class="panel-actions"><button id="seeBoth" class="primary">'+ico('split-horizontal')+'Compare</button><button id="share">'+ico('link')+'Copy exhibit link</button></div>'+
-    section('Source and reuse')+'<p class="fine">'+d.rights+'</p><p class="fine">'+link(d.link,d.provider)+link(d.record,'Rights and record')+link(d.scan,'Full scan')+'</p>'+
-    '<details><summary>'+(d.method==='wan'?'Generation prompt':'Motion direction')+'</summary><p class="fine">'+d.prompt+'</p></details>');
-  $('showOriginal').onclick=()=>openViewer(index,false,'original');
-  $('seeBoth').onclick=()=>openViewer(index,false,'split');
+function showAbout(){
+  openPanel('About the exhibition','History <i>in</i> Motion',
+   '<p>Start with a photograph. Then look for the moments that the photographer could never have recorded in a single frame.</p>'+
+   '<h3>What is real?</h3><p>Original shows an archival photograph or a published reproduction. AI still shows a reconstruction. The colours, faces and small details can differ from the source. Every film imagines motion. None of these silent clips is historical footage.</p>'+
+   '<h3>Using the timeline</h3><p>Choose a year or swipe across the picture. Compare places the photograph beside the chosen reconstruction. Read more opens the history, sources and film review. The opening view of First Flight is cropped. Use the frame control or fullscreen for the entire composition.</p>'+
+   '<h3>Documentary mode</h3><p>Watch the '+films.length+' available films in date order. The screening includes the Normandy landings and the cloud above Nagasaki. Still-only exhibits remain on the timeline.</p>'+
+   '<h3>Keyboard</h3><p>Use the left and right arrows to change dates, Space for playback, C to compare, F for fullscreen and Escape to close.</p>'+
+   '<h3>Credits</h3><p>Source and rights notes appear with each photograph. The exhibition is noncommercial. The First Flight film includes footage made under Raphael’s free terms.</p>'+
+   link(location.protocol==='file:'?'PRODUCTION.md':'https://github.com/PaulReverre/history-in-motion/blob/main/PRODUCTION.md','Production record')+link('https://github.com/PaulReverre/history-in-motion','Project files'));
+}
+function notes(){
+  const d=item,m=d.movie;
+  const score=m?.scores?'<dl>'+labels.map((l,i)=>'<div><dt>'+l+'</dt><dd>'+m.scores[i]+' / 10</dd></div>').join('')+'</dl><p>'+m.critique+'</p>':'';
+  const film=m?'<h3>Imagined motion</h3><p>'+d.aim+'</p><p class="credit">'+m.provider+' · '+m.spec+'</p>'+(score?'<details><summary>Film review</summary>'+score+'</details>':''):'<p class="credit">This exhibit has an archival photograph and a colour study. No film is on display.</p>';
+  openPanel('Exhibit '+pad(index+1)+' / '+pad(count),d.title,
+    '<p class="credit">'+d.date+' · '+d.location+'<br>'+d.credit+'</p>'+
+    '<button class="original" id="showOriginal" aria-label="View full original photograph"><img src="'+d.photo+'" alt="'+d.alt+'"></button>'+
+    '<h3>Historical record</h3><p>'+d.story+'</p>'+(d.archive?'<p>'+d.archive+'</p>':'')+
+    (d.stillPath?'<h3>AI colour study</h3><p>'+d.still+'</p>':'')+film+
+    '<h3>Sources and reuse</h3><p class="credit">'+d.rights+'</p>'+d.links.map(([t,url])=>link(url,t)).join(' ')+
+    '<div class="tools"><button id="share">'+ico('link')+' Copy exhibit link</button>'+link(d.photo,'Original')+(d.stillPath?link(d.stillPath,'AI still'):'')+(d.video?link(d.video,'AI film'):'')+'</div>');
+  $('showOriginal').onclick=()=>{panel.close();tour=false;display('archive');};
   $('share').onclick=async()=>{
-    const url=(location.protocol==='file:'?'https://paulreverre.github.io/history-in-motion/':location.href.split('#')[0])+'#'+d.slug;
-    try {await navigator.clipboard.writeText(url);$('share').innerHTML=ico('check')+'Link copied';}
-    catch {window.prompt('Copy this exhibit link',url);}
+   const url=site+'#'+d.slug;
+   try{await navigator.clipboard.writeText(url);$('share').innerHTML=ico('check')+' Copied';}
+   catch{const input=document.createElement('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label','Exhibit link');$('share').replaceWith(input);input.select();}
   };
+}
+$('notes').onclick=notes;
+$('collection').onclick=showCollection;
+$('about').onclick=showAbout;
+$('menu').onclick=()=>{
+  openPanel('Museum','Explore','<button class="menu-item" id="mc">Collection '+ico('squares-four')+'</button><button class="menu-item" id="ma">About '+ico('info')+'</button><button class="menu-item" id="md">'+(tour?'End documentary':'Documentary mode')+' '+ico('film-strip')+'</button>');
+  $('mc').onclick=showCollection;$('ma').onclick=showAbout;$('md').onclick=()=>{panel.close();documentary();};
 };
-function updateMode(next) {
-  if(mode==='original' && next!=='original' && resumeOriginal) playFilm();
-  if(next==='original' && mode!=='original') {resumeOriginal=!film.paused;film.pause();}
-  mode=next;
-  const original=mode==='original', split=mode==='split';
-  $('still').hidden=mode==='motion';
-  $('projection').classList.toggle('split',split);
-  $('divider').hidden=$('wipe').hidden=!split;
-  $('originalLabel').hidden=mode==='motion';
-  $('aiLabel').hidden=original;
-  $('switch').setAttribute('aria-pressed',split);
-  $('archive').setAttribute('aria-pressed',original);
-  $('seek').disabled=original;
-  $('error').hidden=original || !film.error;
-  const d=collection[showing];
-  $('caption').textContent=original?d.alt:tour?d.summary:d.imagined;
-  $('method').textContent=original?d.credit:description(d);
-  updateTransport();
-}
-function updateTransport(){
-  const paused=film.paused || film.ended;
-  $('toggle').innerHTML=ico(paused?'play':'pause');
-  $('toggle').setAttribute('aria-label',paused?'Play':'Pause');
-  $('replay').hidden=!paused || mode!=='motion' || !$('error').hidden;
-  $('replay').innerHTML=ico(film.ended?'arrow-counter-clockwise':'play');
-  $('replay').setAttribute('aria-label',film.ended?'Replay':'Resume playback');
-}
-async function playFilm() {
-  try {await film.play();} catch(e){if(e.name!=='AbortError')updateTransport();}
-}
-function toggleFilm() {
-  if(mode==='original'){resumeOriginal=false;updateMode('motion');}
-  if(!film.paused && !film.ended) film.pause();
-  else if(tour && film.ended && showing===count-1) run(0);
-  else playFilm();
-}
-function run(n, nextMode='motion'){
-  showing=(n+count)%count;
-  const d=collection[showing];
-  mode='motion';resumeOriginal=false;
-  $('error').hidden=true;
-  $('filmTitle').textContent=d.title;
-  $('filmIndex').textContent=(tour?'Documentary':'Exhibit')+' '+pad(showing+1)+' / 10 · '+d.year;
-  $('chapters').hidden=!tour;
-  Array.from($('chapters').children).forEach((b,i)=>b.setAttribute('aria-current',i===showing));
-  $('still').src=photo(d);$('still').alt=d.alt;
-  $('wipe').value=50;syncDivider();
-  $('elapsed').textContent='0:00';$('duration').textContent='0:00';
-  film.poster=photo(d);
-  film.setAttribute('aria-label','AI-generated reconstruction of '+d.title);
-  film.src=photo(d,'.mp4');
-  film.loop=!tour;
-  film.playbackRate=tour ? .55 : 1;
-  updateMode(nextMode);
-  if(nextMode!=='original') playFilm();
-}
-function openViewer(n, documentary=false,next='motion') {
-  panel.close();
-  tour=documentary;
-  if(!cinema.open) cinema.showModal();
-  lock();
-  run(n,next);
-}
-function closeViewer(){
-  if(!cinema.open)return;
-  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
-  film.pause();$('screen').classList.remove('focus');updateFullscreen();cinema.close();lock();
-  if(index!==showing)choose(showing);
-}
-function syncDivider(){
-  $('projection').style.setProperty('--at',$('wipe').value+'%');
-  $('wipe').setAttribute('aria-valuetext',$('wipe').value+'% original');
-}
-function clock(t){return '0:'+pad(Math.floor(t||0));}
-function progress() {
-  if(!Number.isFinite(film.duration))return;
-  const p=film.currentTime/film.duration;
-  $('elapsed').textContent=clock(film.currentTime);
-  $('duration').textContent=clock(film.duration);
-  $('seek').value=Math.round(p*1000);
-  $('seek').style.setProperty('--pct',p*100+'%');
-  $('seek').setAttribute('aria-valuetext',film.currentTime.toFixed(1)+' of '+film.duration.toFixed(1)+' seconds');
-}
-function step(dir){run(showing+dir,mode);}
-async function expand(){
-  try {
-    if(document.fullscreenElement)await document.exitFullscreen();
-    else if($('screen').requestFullscreen)await $('screen').requestFullscreen();
-    else if(film.webkitEnterFullscreen && mode==='motion')film.webkitEnterFullscreen();
-    else $('screen').classList.toggle('focus');
-  }catch{$('screen').classList.toggle('focus');}
-  updateFullscreen();
-}
-function updateFullscreen(){
-  const full=Boolean(document.fullscreenElement)||$('screen').classList.contains('focus');
-  $('expand').innerHTML=ico(full?'arrows-in-simple':'arrows-out-simple');
-  $('expand').setAttribute('aria-label',full?'Exit fullscreen':'Enter fullscreen');
-}
-document.addEventListener('fullscreenchange',updateFullscreen);
-$('chapters').innerHTML=collection.map(d=>'<button aria-label="'+label(d)+'" title="'+label(d)+'"></button>').join('');
-Array.from($('chapters').children).forEach((b,i)=>b.onclick=()=>run(i));
-$('documentary').onclick=()=>openViewer(0,true);
-$('play').onclick=()=>openViewer(index);
-$('compare').onclick=()=>openViewer(index,false,'split');
-$('closeFilm').onclick=closeViewer;
-cinema.oncancel=e=>{e.preventDefault();closeViewer();};
-$('expand').onclick=expand;
-$('toggle').onclick=$('replay').onclick=film.onclick=toggleFilm;
-$('back').onclick=()=>step(-1);$('forward').onclick=()=>step(1);
-$('switch').onclick=()=>updateMode(mode==='split'?'motion':'split');
-$('archive').onclick=()=>updateMode(mode==='original'?'motion':'original');
-$('wipe').oninput=syncDivider;
-$('seek').oninput=()=>{if(Number.isFinite(film.duration)){film.currentTime=film.duration*Number($('seek').value)/1000;progress();}};
-film.onloadedmetadata=()=>{film.playbackRate=tour ? .55 : 1;progress();};
-film.ontimeupdate=progress;
-film.onpause=film.onplay=updateTransport;
-film.onended=()=>{
-  if(cinema.open && tour && showing<count-1) run(showing+1,mode);
-  else updateTransport();
-};
-film.onerror=()=>{
-  if(!cinema.open)return;
-  $('error').textContent='The film could not load. Select Original to see the photograph or move to another exhibit.';
-  $('error').hidden=mode==='original';updateTransport();
-};
+$('dismiss').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)panel.close();}};
 window.addEventListener('keydown',e=>{
-  if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || panel.open || e.target.tagName==='INPUT') return;
-  if(cinema.open && e.key==='Escape' && $('screen').classList.contains('focus')){e.preventDefault();expand();return;}
-  if(e.key==='ArrowRight' || e.key==='ArrowLeft'){
-    e.preventDefault();const dir=e.key==='ArrowRight'?1:-1;
-    if(cinema.open) step(dir);else {choose(index+dir);if(rail.contains(e.target))rail.children[index].focus({preventScroll:true});}
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||panel.open||e.target.tagName==='INPUT')return;
+  if(e.key==='Escape'){if(isFull())expand();else if(tour)stopTour();else if(pair)togglePair();return;}
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    e.preventDefault();step(e.key==='ArrowRight'?1:-1);
+    if(rail.contains(e.target))rail.children[index].focus({preventScroll:true});
   }
-  if(e.code==='Space' && (cinema.open || e.target.tagName!=='BUTTON')){
-    e.preventDefault();if(cinema.open) toggleFilm();else openViewer(index);
-  }
-  if(cinema.open && e.key.toLowerCase()==='f') expand();
+  if(e.code==='Space'&&!e.target.closest('button,a')&&item.video){e.preventDefault();if(view==='film')togglePlay();else display('film');}
+  if(e.key.toLowerCase()==='f')expand();
+  if(e.key.toLowerCase()==='c')togglePair();
 });
-choose(fromHash(),false);
+choose(fromHash(),{replace:false});

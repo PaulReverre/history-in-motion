@@ -1,232 +1,470 @@
 const collection = [
   {
-    "id": 10,
-    "slug": "the-brig",
-    "title": "The Brig",
-    "catalogue": "Brig upon the Water",
-    "date": "1856",
-    "year": "1856",
-    "location": "Normandy, France",
-    "credit": "Gustave Le Gray",
-    "by": "Nelson-Atkins Museum of Art · 2007.17.22",
-    "summary": "A single ship interrupts a band of silver light off the coast of Normandy.",
-    "story": "The sky takes up most of the print. The two masts give the clouds a sense of scale. In 1856, recording detail in both bright sky and dark sea was a technical challenge. This albumen print found an audience across France and England as a work of art.",
-    "imagined": "The surface of the sea shimmers. The ship rocks slightly and the light shifts to the right. The photograph cannot tell us how the wind blew.",
-    "provider": "Nelson-Atkins Museum of Art",
-    "link": "https://art.nelson-atkins.org/objects/54118/brig-upon-the-water",
-    "rights": "Public domain. Le Gray died in 1884. This nineteenth-century print was digitized for the Google Art Project.",
-    "focus": "56% 74%",
-    "alt": "A tiny two-masted brig under towering sunlit clouds on a sepia sea.",
-    "record": "https://commons.wikimedia.org/wiki/File:Gustave_Le_Gray_-_Brig_upon_the_Water_-_Google_Art_Project.jpg",
-    "scan": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Gustave_Le_Gray_-_Brig_upon_the_Water_-_Google_Art_Project.jpg",
-    "prompt": "Sepia albumen seascape, 1856. Locked camera, absolutely fixed shoreline and level horizon. Small uneven waves ripple through the foreground, sunlight trembles across the water on the right. A tiny single brig rocks almost imperceptibly, keeping its exact sail pattern and mast count. High cloud edges drift very slowly right in a light wind. Preserve original texture, tone, composition, shadows and scale throughout.",
-    "method": "wan"
+    "slug": "the-great-chains",
+    "photo": "media/chains.jpg",
+    "thumb": "media/chains-thumb.jpg",
+    "stillPath": "media/chains-colour.png",
+    "video": null,
+    "movie": null,
+    "title": "The Great Chains",
+    "short": "The Great Chains",
+    "year": 1857,
+    "date": "November 1857",
+    "location": "Millwall, London",
+    "credit": "Robert Howlett · Albumen print from a glass negative",
+    "summary": "Isambard Kingdom Brunel stands in the mud before the chains built to restrain the launch of the Great Eastern.",
+    "story": "The links behind Brunel wound around enormous drums to control the ship as it slipped towards the Thames. Robert Howlett photographed the engineer with his hands in his pockets, a cigar in his mouth and mud on his trousers. The scale of the ship comes through without a glimpse of its hull.",
+    "alt": "Brunel wears a tall hat and stands in front of enormous iron chain links.",
+    "still": "The model inferred the rust, dark wool, brass watch chain and complexion. The facial features, clothing folds and metal surfaces are interpretations.",
+    "rights": "The supplied portrait is a copy of Howlett’s nineteenth-century photograph, in the public domain in the United States. The museum records below document the work and related prints.",
+    "links": [
+      [
+        "Metropolitan Museum of Art",
+        "https://www.metmuseum.org/art/collection/search/283083"
+      ],
+      [
+        "Science Museum Group",
+        "https://collection.sciencemuseumgroup.org.uk/objects/co16803/portrait-of-isambard-kingdom-brunel"
+      ],
+      [
+        "Full scan",
+        "https://images.metmuseum.org/CRDImages/ph/original/DT238395.jpg"
+      ]
+    ],
+    "focus": "50% 24%"
   },
   {
-    "id": 30,
     "slug": "last-rail",
     "title": "The Last Rail",
-    "catalogue": "East and West Shaking Hands at Laying Last Rail",
+    "year": 1869,
     "date": "10 May 1869",
-    "year": "1869",
     "location": "Promontory Summit, Utah",
-    "credit": "Andrew J. Russell",
-    "by": "Yale University · Beinecke Library · Restoration by Adam Cuerden",
-    "summary": "Two locomotives face each other across the last join in the transcontinental railroad.",
-    "story": "At Promontory Summit, the tracks of the Central Pacific and Union Pacific met. Russell arranged a handshake at the center of a crowd and caught a second toast above it. Look for the bottles held out between the two engines. They gave this image its nickname, the Champagne Photograph.",
-    "imagined": "Exhaust rises from the parked engines. The people remain fixed in Russell’s exposure. The shape and timing of the plumes are invented.",
-    "provider": "National Park Service",
-    "link": "https://www.nps.gov/gosp/learn/historyculture/a-moment-in-time.htm",
+    "credit": "Andrew J. Russell · Yale University · Beinecke Library · Restoration by Adam Cuerden",
+    "story": "After the last spike was driven, the Jupiter and No. 119 drew almost nose to nose. Andrew J. Russell caught a double gesture. Chief engineers Samuel Montague and Grenville Dodge shake hands below two raised bottles. The labour of thousands of railroad workers, including many Chinese immigrants, lies beyond this small gathering.",
     "rights": "Public domain. Russell’s photograph was published in the nineteenth century. The restored scan is marked public domain.",
-    "focus": "52% 39%",
     "alt": "A crowd gathered between two steam engines, with men shaking hands over the tracks.",
-    "record": "https://commons.wikimedia.org/wiki/File:East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg",
-    "scan": "https://upload.wikimedia.org/wikipedia/commons/5/5d/East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg",
-    "prompt": "Keep the people, the handshake, the engine wheels and the raised bottles fixed in the original albumen print. Add two small rising plumes of exhaust at the original stack openings. Let a slight breeze bend them to the right as they disperse. Hold the camera still.",
-    "method": "rife"
+    "aim": "Smoke rises from the two stacks, and the crowd shifts around the posed handshake. The timing of the toast, gestures and smoke is invented.",
+    "links": [
+      [
+        "National Park Service",
+        "https://www.nps.gov/gosp/learn/historyculture/a-moment-in-time.htm"
+      ],
+      [
+        "Source and reuse",
+        "https://commons.wikimedia.org/wiki/File:East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg"
+      ],
+      [
+        "Full scan",
+        "https://upload.wikimedia.org/wikipedia/commons/5/5d/East_and_West_Shaking_hands_at_the_laying_of_last_rail_Union_Pacific_Railroad_-_Restoration.jpg"
+      ]
+    ],
+    "photo": "media/last-rail.jpg",
+    "thumb": "media/last-rail-thumb.jpg",
+    "stillPath": "media/last-rail-colour.png",
+    "video": "media/last-rail.mp4",
+    "movie": {
+      "provider": "Wan 2.2 I2V Lightning",
+      "spec": "832 × 640 · 16 fps · 5.06 s",
+      "scores": [
+        8,
+        8,
+        8,
+        7,
+        8
+      ],
+      "critique": "The chimneys emit distinct plumes that drift in the same wind. Both engines hold their shape, as does the handshake. Some faces and hat brims shift in the crowd, and a few small movements look abrupt."
+    },
+    "short": "The Last Rail",
+    "summary": "Two crews raise a toast where the tracks of the first US transcontinental railroad met.",
+    "still": "The engine paintwork, textiles and sky are inferred. The original exposure blurred some figures. AI supplied faces and stitching in those areas.",
+    "focus": "50% 44%"
   },
   {
-    "id": 32,
-    "slug": "yellowstone",
-    "title": "Yellowstone Falls",
-    "catalogue": "Great Falls of the Yellowstone",
-    "date": "1871",
-    "year": "1871",
-    "location": "Yellowstone, Wyoming",
-    "credit": "William Henry Jackson",
-    "by": "Library of Congress · Prints and Photographs Division · ppmsca.68716",
-    "summary": "Water drops into the canyon Jackson photographed a year before Yellowstone became a national park.",
-    "story": "Jackson carried his camera into Yellowstone with Ferdinand Hayden’s 1871 survey. The pale column in this print is the waterfall now called Lower Falls. His photographs let people far from the expedition see a landscape that Congress would set aside as the country’s first national park in 1872.",
-    "imagined": "The waterfall pours into the canyon and the mist shifts slightly. The speed and texture of the flowing water are imagined.",
-    "provider": "Library of Congress",
-    "link": "https://blogs.loc.gov/picturethis/2022/06/the-visual-wonders-of-yellowstone-national-park/",
-    "rights": "Public domain. An 1871 U.S. survey photograph. This presentation removes the paper mount from the Library’s print.",
-    "focus": "51% 49%",
-    "alt": "A long white waterfall between steep rock walls, with mist settling in the canyon.",
-    "record": "https://www.loc.gov/resource/ppmsca.68716/",
-    "scan": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/68700/68716u.tif",
-    "prompt": "Still large format monochrome photograph of Lower Falls, Yellowstone. Water falls rapidly under gravity in fine white streaks over the same cliff lip, the spray at its base curls outward and dissipates into the canyon. Keep the amount of water constant, the trees rooted, canyon rock textures and the entire nineteenth-century print border immobile. Absolutely stationary camera.",
-    "method": "wan"
+    "id": "flight",
+    "slug": "first-flight",
+    "title": "First Flight",
+    "year": 1903,
+    "theme": "Powered flight",
+    "date": "17 December 1903",
+    "location": "Kill Devil Hills, North Carolina",
+    "credit": "John T. Daniels · Library of Congress",
+    "alt": "The Wright Flyer clears a wooden rail over sand. Orville is prone between the wings and Wilbur stands to the right.",
+    "context": "Orville Wright flew 120 feet into the wind in 12 seconds. John Daniels squeezed the shutter bulb just as the Flyer left its rail. Wilbur had been steadying a wing. He is still running alongside.",
+    "archive": "The damaged corner belongs to the surviving glass plate. Follow the rail across the sand to the skids, already clear of the ground. Two propellers sit behind the pilot.",
+    "still": "The tighter framing follows a supplied copy of the photograph. Cold blue light, cream muslin and the colour of the sand are inferred. The model sharpened the dunes and redrew some of the rigging.",
+    "aim": "Watch the skids separate from their shadow as Wilbur slows to a stop. Two AI shots imagine what followed the exposure. Look closely at the sand as the second begins, just over four seconds in.",
+    "rights": "Library of Congress, Wright Brothers Negatives, LC-DIG-ppprs-00626. The Library records no known publication restrictions on this 1903 photograph. A supplied crop guided the colour still. The film includes free Raphael footage and is limited to noncommercial use.",
+    "links": [
+      [
+        "Library of Congress",
+        "https://www.loc.gov/pictures/item/00652085/"
+      ],
+      [
+        "First flight account",
+        "https://www.nps.gov/places/12-12-seconds-that-changed-the-world.htm"
+      ],
+      [
+        "Glass plate · 18 MB TIFF",
+        "https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00626u.tif"
+      ],
+      [
+        "Film terms",
+        "https://raphael.app/tos"
+      ]
+    ],
+    "movie": {
+      "provider": "MiniMax H3 Turbo via Raphael + Wan 2.2 rCM",
+      "spec": "832 × 480 · 24 then 16 fps · 5.94 s",
+      "scores": [
+        7,
+        7,
+        6,
+        6,
+        7
+      ],
+      "critique": "The rail and tools stay fixed. The wings retain their shape across the cut, but the Flyer veers right and recedes too quickly. The rigging and pilot lose definition, Wilbur’s steps look stiff and the sand texture changes slightly at the join."
+    },
+    "summary": "Orville Wright flew 120 feet in 12 seconds as his brother Wilbur ran alongside the Flyer.",
+    "short": "First Flight",
+    "story": "Orville Wright flew 120 feet into the wind in 12 seconds. John Daniels squeezed the shutter bulb just as the Flyer left its rail. Wilbur had been steadying a wing. He is still running alongside.",
+    "photo": "pilot/media/flight-original.jpg",
+    "stillPath": "pilot/media/flight.png",
+    "video": "pilot/media/flight.mp4",
+    "thumb": "pilot/media/flight-thumb.jpg",
+    "focus": "50% 42%"
   },
   {
-    "id": 37,
-    "slug": "the-horse-in-motion",
-    "title": "The Horse in Motion",
-    "catalogue": "The Horse in Motion, “Sallie Gardner”",
-    "date": "19 June 1878",
-    "year": "1878",
-    "location": "Palo Alto, California",
-    "credit": "Eadweard Muybridge",
-    "by": "Library of Congress · Prints and Photographs Division · ppmsca.06607",
-    "summary": "For an instant in a gallop, every hoof leaves the ground. Muybridge made that instant visible.",
-    "story": "At Leland Stanford’s Palo Alto track, a series of cameras recorded the mare Sallie Gardner with rider G. Domm. Twelve views share this card. Read across each row to see how the animal’s weight passes from one leg to the next.",
-    "imagined": "Nine running poses from the card form a repeating stride. AI supplies two frames between poses. The final standing portrait is omitted. The rhythm is illustrative.",
-    "provider": "Library of Congress",
-    "link": "https://www.loc.gov/item/97502309/",
-    "rights": "Public domain. The Library lists no known restrictions on publication of this 1878 card.",
-    "focus": "50% 43%",
-    "alt": "A twelve-panel photographic card of a running racehorse and its rider.",
-    "record": "https://commons.wikimedia.org/wiki/File:Eadweard_Muybridge-Sallie_Gardner_1878.jpg",
-    "scan": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/06600/06607u.tif",
-    "prompt": "Use the first nine successive running poses on the original Sallie Gardner card in reading order. Interpolate the gallop smoothly and repeat the stride. Keep G. Domm seated, preserve all four limbs, the dark silhouette, the measuring grid, print grain and track line. No new rider, background or camera movement. Exclude the standing pose.",
-    "method": "sequence"
-  },
-  {
-    "id": 55,
     "slug": "little-spinner",
     "title": "A Little Spinner",
-    "catalogue": "A Little Spinner in the Mollahan Mills",
+    "year": 1908,
     "date": "3 December 1908",
-    "year": "1908",
     "location": "Newberry, South Carolina",
-    "credit": "Lewis W. Hine",
-    "by": "Library of Congress · National Child Labor Committee Collection · nclc.01451",
-    "summary": "Two rows of spinning machinery meet at a child standing alone in a cotton mill.",
+    "credit": "Lewis W. Hine · Library of Congress · National Child Labor Committee Collection · nclc.01451",
     "story": "Hine’s field note describes the girl tending the machines with practiced ease. An overseer told him she had just wandered in. Recording that contradiction was part of Hine’s work for the National Child Labor Committee, which used photographs to make working conditions visible to the public.",
-    "imagined": "The child shifts a little between the rows of machinery. The camera appears to drift. Neither movement was documented by Hine.",
-    "provider": "Library of Congress",
-    "link": "https://www.loc.gov/pictures/resource/nclc.01451/",
     "rights": "The National Child Labor Committee placed no restrictions on use of Hine’s photographs. The exhibit uses a monochrome restoration of the archival print.",
-    "focus": "55% 43%",
     "alt": "A girl in an apron stands between long rows of cotton spinning machinery.",
-    "record": "https://www.loc.gov/rr/print/res/097_hine.html",
-    "scan": "https://tile.loc.gov/storage-services/master/pnp/nclc/01400/01451u.tif",
-    "prompt": "Fixed tripod shot, black and white documentary image, South Carolina, 1908. The same small spinner stands in her precise pose, breathing slightly, fixed gaze, hands low. The rows of bobbins on either side vibrate minutely as the spindle shafts turn in place. Minute lint moves by the floor. Lock the outlines of all machines, ceiling straps, windows and slats of light. Keep the child's likeness, apron and shoes unchanged. No walking, no conversation, no added people.",
-    "method": "wan"
+    "aim": "The child shifts a little between the rows of machinery. The camera appears to drift. Neither movement was documented by Hine.",
+    "links": [
+      [
+        "Library of Congress",
+        "https://www.loc.gov/pictures/resource/nclc.01451/"
+      ],
+      [
+        "Source and reuse",
+        "https://www.loc.gov/rr/print/res/097_hine.html"
+      ],
+      [
+        "Full scan",
+        "https://tile.loc.gov/storage-services/master/pnp/nclc/01400/01451u.tif"
+      ]
+    ],
+    "photo": "media/little-spinner.jpg",
+    "thumb": "media/little-spinner-thumb.jpg",
+    "stillPath": "media/little-spinner-colour.png",
+    "video": "media/little-spinner.mp4",
+    "movie": {
+      "provider": "Wan 2.2 · original monochrome study",
+      "spec": "3.31 s · 16 fps"
+    },
+    "short": "A Little Spinner",
+    "summary": "Lewis Hine photographed a young worker between two rows of spinning machines in a South Carolina cotton mill.",
+    "still": "Daylight picks out the spools and fallen cotton. The colours, dress details and facial features are inferred. The earlier film uses the monochrome photograph.",
+    "focus": "53% 50%"
   },
   {
-    "id": 115,
-    "slug": "the-tetons",
-    "title": "The Tetons",
-    "catalogue": "The Tetons and the Snake River",
-    "date": "1942",
-    "year": "1942",
-    "location": "Grand Teton National Park, Wyoming",
-    "credit": "Ansel Adams",
-    "by": "National Archives · National Park Service · 79-AAG-1",
-    "summary": "A bright bend in the Snake River leads the eye toward a storm over the Teton Range.",
-    "story": "The National Park Service commissioned Adams to make photographs for a mural project at the Department of the Interior. In this Wyoming view the river is almost as bright as the sky. The winding strip of light connects the foreground to peaks that are nearly lost in shadow.",
-    "imagined": "Clouds drift over the peaks and the light changes across the valley. Their direction and speed are imagined.",
-    "provider": "National Archives",
-    "link": "https://www.archives.gov/research/still-pictures/highlights/the-tetons-snake-river",
-    "rights": "Public domain. This 1942 National Park Service commission belongs to the 79-AA series at the National Archives.",
-    "focus": "55% 47%",
-    "alt": "Silver water curves through forest below jagged, snow-streaked mountains.",
-    "record": "https://www.archives.gov/research/ansel-adams",
-    "scan": "https://upload.wikimedia.org/wikipedia/commons/2/21/Adams_The_Tetons_and_the_Snake_River.jpg",
-    "prompt": "Ansel Adams monochrome landscape, still tripod, Wyoming. A low cloud bank advances gently across the upper sky from left to right. Broken sunlight shifts across the far bank, silver water ripples downstream. Maintain the precise jagged snow line, river bends, forest edge and deep blacks. Mountains absolutely stationary. No boats, animals, people or structures.",
-    "method": "wan"
+    "id": "mother",
+    "slug": "migrant-mother",
+    "title": "Migrant Mother",
+    "year": 1936,
+    "theme": "Human gesture",
+    "date": "March 1936",
+    "location": "Nipomo, California",
+    "credit": "Dorothea Lange · Library of Congress",
+    "alt": "Florence Owens Thompson touches her cheek. Two children lean into her shoulders and an infant lies across her lap.",
+    "context": "When the pea crop failed, families looking for work were stranded in Nipomo. Dorothea Lange made several exposures of Florence Owens Thompson and her children. In this close view only the mother looks out.",
+    "archive": "The dark border frames the nitrate negative. A thumb by the tent pole at lower right was retouched out in the 1930s. The Library’s earlier print preserves it.",
+    "still": "The model inferred the brown canvas, the colours of the worn clothes and the skin tones. It removed the negative border and deepened lines around the eyes. The direction of the light follows the open shelter.",
+    "aim": "The camera holds on the family. The blinks and fingers pressing the cheek are imagined. Watch the hand as it moves back and forth more regularly than a resting hand would.",
+    "rights": "Library of Congress, LC-USF34-009058-C. Lange made the photograph on assignment for the federal Resettlement Administration. The Library lists no known restrictions on these government images. The archive view shows the surviving retouched negative.",
+    "links": [
+      [
+        "Negative record",
+        "https://www.loc.gov/pictures/item/2017762891/"
+      ],
+      [
+        "Lange’s assignment",
+        "https://guides.loc.gov/migrant-mother"
+      ],
+      [
+        "The series and early print",
+        "https://guides.loc.gov/migrant-mother/images/"
+      ],
+      [
+        "Earlier print · 121 MB TIFF",
+        "https://tile.loc.gov/storage-services/master/pnp/ppmsca/23800/23845u.tif"
+      ],
+      [
+        "Rights statement",
+        "https://www.loc.gov/rr/print/res/071_fsab.html"
+      ],
+      [
+        "Negative · 59 MB TIFF",
+        "https://tile.loc.gov/storage-services/master/pnp/fsa/8b29000/8b29500/8b29516u.tif"
+      ]
+    ],
+    "movie": {
+      "provider": "FreeGenVideo",
+      "spec": "768 × 960 · 24 fps · 5.17 s",
+      "scores": [
+        8,
+        7,
+        5,
+        7,
+        8
+      ],
+      "critique": "The eyes and fingers hold their shape, and the sleeping infant remains in place. Several tight blinks and a repeating hand movement make the performance look rehearsed. The cheek compresses and the fine wrinkles soften as her hand moves."
+    },
+    "summary": "Dorothea Lange photographed Florence Owens Thompson and her children in a California camp after the pea crop failed.",
+    "short": "Migrant Mother",
+    "story": "When the pea crop failed, families looking for work were stranded in Nipomo. Dorothea Lange made several exposures of Florence Owens Thompson and her children. In this close view only the mother looks out.",
+    "photo": "pilot/media/mother-original.jpg",
+    "stillPath": "pilot/media/mother.png",
+    "video": "pilot/media/mother.mp4",
+    "thumb": "pilot/media/mother-thumb.jpg",
+    "focus": "50% 33%"
   },
   {
-    "id": 116,
-    "slug": "american-gothic",
-    "title": "American Gothic",
-    "catalogue": "Washington, D.C. Government Charwoman",
-    "date": "August 1942",
-    "year": "1942",
-    "location": "Washington, D.C.",
-    "credit": "Gordon Parks",
-    "by": "Library of Congress · Farm Security Administration · fsa.8b14845",
-    "summary": "Ella Watson faces the camera with a broom, a mop and an American flag behind her.",
-    "story": "Watson cleaned the offices of the Farm Security Administration, where Parks worked as a photographer. The upright broom recalls the pitchfork in Grant Wood’s painting American Gothic. By placing a Black government worker in front of the flag, Parks invited viewers to consider whose labor the country recognized.",
-    "imagined": "Watson blinks and shifts her gaze. The gesture is synthetic. It tells us nothing about her thoughts or feelings during the sitting.",
-    "provider": "Library of Congress",
-    "link": "https://www.loc.gov/item/2016646280/",
-    "rights": "Public domain in the United States. Parks made this photograph as part of his federal work for the Farm Security Administration.",
-    "focus": "46% 56%",
-    "alt": "Ella Watson poses in round glasses and a patterned dress with a broom and mop before a flag.",
-    "record": "https://www.loc.gov/rr/print/res/071_fsab.html",
-    "scan": "https://tile.loc.gov/storage-services/master/pnp/fsa/8b14000/8b14800/8b14845u.tif",
-    "prompt": "A quiet 1942 black and white large format portrait of a cleaner. Locked camera. The woman looks steadily into the lens, blinks naturally once and breathes gently with barely perceptible motion in the upper fabric of her dress. Exact facial likeness, round glasses, hairstyle, print dress, broom, mop and hanging flag remain unchanged. Preserve the monochrome tonal curve, fine grain, background, crop and lighting. No speech, completely still head.",
-    "method": "wan"
+    "slug": "jesse-owens",
+    "photo": "media/owens.jpg",
+    "thumb": "media/owens-thumb.jpg",
+    "stillPath": "media/owens-colour.png",
+    "video": null,
+    "movie": null,
+    "title": "Jesse Owens’ Salute",
+    "short": "Jesse Owens",
+    "year": 1936,
+    "date": "4 August 1936",
+    "location": "Berlin, Germany",
+    "credit": "Distributed by the Associated Press · Photographer unidentified",
+    "summary": "Jesse Owens salutes after winning Olympic long jump gold in Berlin, one of his four victories at the 1936 Games.",
+    "story": "Owens jumped 8.06 metres in the final. Naoto Tajima of Japan, the bronze medallist, stands at the left. Germany’s Luz Long, the silver medallist, gives the Nazi salute at the right. The contrast between the gestures endures in a photograph made during the Olympics that the Nazi regime used for propaganda.",
+    "alt": "Jesse Owens salutes from the centre podium with Naoto Tajima on the left and Luz Long on the right.",
+    "still": "DDColor estimated the colours of the sportswear, skin tones, leaves and spectators. Look for a pink cast on the white uniform at right. The press photograph records the positions of the three athletes.",
+    "rights": "The supplied copy matches the AP-distributed news photograph. Wikimedia Commons identifies the scan as public domain in the US through publication without a copyright notice. The source’s 11 August date refers to the newspaper copy. The final took place on 4 August.",
+    "links": [
+      [
+        "Photograph and rights",
+        "https://commons.wikimedia.org/wiki/File:Jesse_Owens_Salute.jpg"
+      ],
+      [
+        "Full scan",
+        "https://upload.wikimedia.org/wikipedia/commons/1/19/Jesse_Owens_Salute.jpg"
+      ],
+      [
+        "Olympic results",
+        "https://www.olympedia.org/results/58318"
+      ],
+      [
+        "US Holocaust Memorial Museum",
+        "https://encyclopedia.ushmm.org/content/en/article/the-nazi-olympics-berlin-1936"
+      ]
+    ],
+    "focus": "49% 39%"
   },
   {
-    "id": 121,
     "slug": "omaha-beach",
     "title": "Into the Jaws of Death",
-    "catalogue": "Into the Jaws of Death",
+    "year": 1944,
     "date": "6 June 1944",
-    "year": "1944",
     "location": "Omaha Beach, France",
-    "credit": "Robert F. Sargent",
-    "by": "U.S. Coast Guard · National Archives",
-    "summary": "The open ramp of a landing craft frames the first steps toward Omaha Beach on D-Day.",
+    "credit": "Robert F. Sargent · U.S. Coast Guard · National Archives",
     "story": "Coast Guard photographer Robert F. Sargent made this image from his landing craft during the Allied invasion of Normandy. The soldiers carry their equipment through the surf under fire. From behind them the beach looks like a narrow strip at the far edge of the frame.",
-    "imagined": "The soldiers wade forward, waves wash across the ramp and the craft seems to rock. These movements and the soldiers’ individual paths are invented.",
-    "provider": "National Archives",
-    "link": "https://www.archives.gov/research/still-pictures/highlights/into-the-jaws-of-death",
     "rights": "Public domain in the United States. Official Coast Guard photograph. This exhibit uses a restored National Archives scan.",
-    "focus": "48% 55%",
     "alt": "Soldiers seen from the stern of a landing craft wade toward a smoke-covered shore.",
-    "record": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
-    "scan": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
-    "prompt": "Fixed 1944 black-and-white wartime view from inside a landing craft. Tiny waves break against the metal ramp, the wet soldiers seen from behind wade slowly away in the same direction, packs shifting slightly with the swell. Do not turn them around. Maintain every steel helmet, uniform, pack, landing ramp rail, position of near helmet and hazy distant shoreline. No explosions or additional troops. Keep all original framing, exposure and film grain.",
-    "method": "wan"
+    "aim": "The soldiers wade forward, waves wash across the ramp and the craft seems to rock. These movements and the soldiers’ individual paths are invented.",
+    "links": [
+      [
+        "National Archives",
+        "https://www.archives.gov/research/still-pictures/highlights/into-the-jaws-of-death"
+      ],
+      [
+        "Source and reuse",
+        "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg"
+      ],
+      [
+        "Full scan",
+        "https://upload.wikimedia.org/wikipedia/commons/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg"
+      ]
+    ],
+    "photo": "media/omaha-beach.jpg",
+    "thumb": "media/omaha-beach-thumb.jpg",
+    "stillPath": "media/omaha-beach-colour.png",
+    "video": "media/omaha-beach.mp4",
+    "movie": {
+      "provider": "Wan 2.2 · original monochrome study",
+      "spec": "3.31 s · 16 fps"
+    },
+    "short": "Omaha Beach",
+    "summary": "From inside a landing craft, Robert Sargent watched US troops wade towards Omaha Beach on D-Day.",
+    "still": "The colour study interprets the landing craft, surf and olive uniforms in subdued daylight. The earlier film uses the monochrome photograph.",
+    "focus": "50% 51%"
   },
   {
-    "id": 133,
     "slug": "nagasaki",
     "title": "Above Nagasaki",
-    "catalogue": "Atomic Cloud Rises Over Nagasaki",
+    "year": 1945,
     "date": "9 August 1945",
-    "year": "1945",
     "location": "Nagasaki, Japan",
-    "credit": "Charles Levy",
-    "by": "U.S. Army Air Forces · National Archives · 535795",
-    "summary": "An aerial photograph records the cloud above Nagasaki after the second atomic bombing of Japan.",
+    "credit": "Charles Levy · U.S. Army Air Forces · National Archives · 535795",
     "story": "Three days after Hiroshima, the United States dropped an atomic bomb on Nagasaki. Tens of thousands of people died. This view from the air, attributed to Charles Levy, shows the cloud reaching above the weather. The destruction in the city lies beyond the frame.",
-    "imagined": "The upper cloud swells as the darker column rises. This animation cannot establish the speed or scale of the blast.",
-    "provider": "National Archives",
-    "link": "https://www.archives.gov/news/topics/hiroshima-nagasaki-75",
     "rights": "Public domain in the United States. A U.S. military photograph supplied by the National Archives.",
-    "focus": "50% 26%",
     "alt": "A tall dark column with a bright cloud at its top rises through a lower layer of clouds.",
-    "record": "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg",
-    "scan": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Nagasakibomb.jpg",
-    "prompt": "Fixed monochrome 1945 aerial view. The upper lobes of this already existing column of smoke rise very slowly and roll outwards at the edges. Restrained scientific observation. The central stem stays continuous, the low horizontal layer of distant clouds is still. Match the original grain and vignetting. No detonation, no new flash, no color, no aircraft, no camera movement.",
-    "method": "wan"
+    "aim": "The upper cloud swells as the darker column rises. This animation cannot establish the speed or scale of the blast.",
+    "links": [
+      [
+        "National Archives",
+        "https://www.archives.gov/news/topics/hiroshima-nagasaki-75"
+      ],
+      [
+        "Source and reuse",
+        "https://commons.wikimedia.org/wiki/File:Nagasakibomb.jpg"
+      ],
+      [
+        "Full scan",
+        "https://upload.wikimedia.org/wikipedia/commons/e/e0/Nagasakibomb.jpg"
+      ]
+    ],
+    "photo": "media/nagasaki.jpg",
+    "thumb": "media/nagasaki-thumb.jpg",
+    "stillPath": "media/nagasaki-colour.png",
+    "video": "media/nagasaki.mp4",
+    "movie": {
+      "provider": "Wan 2.2 · original monochrome study",
+      "spec": "3.31 s · 16 fps"
+    },
+    "short": "Above Nagasaki",
+    "summary": "An airman photographed the cloud above Nagasaki after the United States dropped an atomic bomb on the city.",
+    "still": "The blue sky and tones of ash and vapour are estimates. The cloud edges were reconstructed. The earlier film uses the monochrome photograph.",
+    "focus": "50% 24%"
   },
   {
-    "id": 196,
+    "slug": "i-have-a-dream",
+    "photo": "media/dream.jpg",
+    "thumb": "media/dream-thumb.jpg",
+    "stillPath": "media/dream-colour.png",
+    "video": "media/dream.mp4",
+    "movie": {
+      "provider": "Wan 2.2 I2V Lightning",
+      "spec": "832 × 544 · 16 fps · 5.06 s",
+      "scores": [
+        8,
+        7,
+        7,
+        8,
+        8
+      ],
+      "critique": "The light, face and monument stay recognisable throughout. The raised hand moves higher, its fingers soften and King appears to form words. The crowd and cameras change in small ways. The photograph cannot establish what he said or how he moved."
+    },
+    "title": "I Have a Dream",
+    "short": "I Have a Dream",
+    "date": "28 August 1963",
+    "year": 1963,
+    "location": "Washington, DC",
+    "credit": "National Park Service collection · Photographer unidentified",
+    "summary": "Martin Luther King Jr. greets the crowd at the Lincoln Memorial on the day of his “I Have a Dream” speech.",
+    "story": "The March on Washington for Jobs and Freedom drew an estimated 250,000 people to demand civil rights and economic opportunity. From behind the platform, the camera takes in King’s raised hand, his folded notes and the crowd stretching alongside the Reflecting Pool.",
+    "alt": "Martin Luther King Jr. holds notes and raises one hand above a crowd stretching towards the Washington Monument.",
+    "still": "The suit, trees and summer sky have inferred colours. The model redrew the small faces, cameras, signs and details of King’s hand.",
+    "aim": "King raises his hand higher and moves his lips. The photographers and crowd shift. These movements are imagined. The silent film does not reconstruct any particular words.",
+    "rights": "The supplied view matches the image shared by the National Park Service as “Martin Luther King Jr National Historic Site”. The Flickr copy was reviewed under CC BY 2.0. Commons also records US public domain status. The colour and motion versions are AI adaptations by History in Motion. No speech recording is used.",
+    "links": [
+      [
+        "Image record",
+        "https://commons.wikimedia.org/wiki/File:Martin_Luther_King_Jr_National_Historic_Site_(36233249121).jpg"
+      ],
+      [
+        "National Park Service",
+        "https://www.flickr.com/photos/42600860@N02/36233249121"
+      ],
+      [
+        "Full scan",
+        "https://upload.wikimedia.org/wikipedia/commons/8/8b/Martin_Luther_King_Jr_National_Historic_Site_(36233249121).jpg"
+      ],
+      [
+        "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ],
+      [
+        "March on Washington",
+        "https://www.nps.gov/articles/march-on-washington.htm"
+      ],
+      [
+        "Stanford King Institute",
+        "https://kinginstitute.stanford.edu/i-have-dream"
+      ]
+    ],
+    "focus": "63% 35%"
+  },
+  {
+    "id": "earth",
     "slug": "earthrise",
     "title": "Earthrise",
-    "catalogue": "Earthrise",
+    "year": 1968,
+    "theme": "Orbital motion",
     "date": "24 December 1968",
-    "year": "1968",
-    "location": "Lunar orbit, Apollo 8",
-    "credit": "William Anders",
-    "by": "NASA · Bill Anders · AS08-14-2383",
-    "summary": "A blue Earth comes into view above the gray horizon of the Moon.",
-    "story": "Apollo 8 was the first crewed spacecraft to orbit the Moon. On Christmas Eve, William Anders photographed Earth in color over the lunar surface. Seen from this distance, the entire sunlit part of our planet fits inside one small patch of the frame.",
-    "imagined": "The position of Earth shifts against the lunar horizon. The relative motion and surface detail are imagined, with no orbital measurements used.",
-    "provider": "NASA",
-    "link": "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/",
-    "rights": "NASA photograph, available for educational use. The reconstruction is independent and carries no NASA endorsement.",
-    "focus": "57% 72%",
-    "alt": "A blue and white half-lit Earth hangs in a black sky above the gray lunar horizon.",
-    "record": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
-    "scan": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/a/as08-14-2383.jpg",
-    "prompt": "1968 Apollo 8 color photograph. The spacecraft quietly moves along its orbit. The textured gray lunar horizon drifts gently down by a few pixels, revealing slightly more black space beneath the distant half-lit blue Earth. Earth keeps exactly its original size, clouds, phase, orientation and colors. Preserve the black starless sky. Fixed focal length, no zoom or spin. No added objects.",
-    "method": "wan"
+    "location": "Lunar orbit",
+    "credit": "Bill Anders · NASA, Apollo 8",
+    "alt": "A small, partially lit blue Earth hangs over the sloping grey lunar horizon against black space.",
+    "context": "On Apollo 8’s fourth orbit, a roll of the spacecraft brought Earth into view. Bill Anders reached for colour film. Above the grey surface of the Moon, the crew could see their entire world at once.",
+    "archive": "The original exposure was already in colour. A small blue Earth floats above a diagonal horizon. The black between them makes even a slight change in their separation easy to see.",
+    "still": "The model preserved the planet’s size and phase but increased contrast in the lunar terrain. Some craters and cloud edges differ from the NASA frame. The photograph needed no colourisation.",
+    "aim": "Earth rises as the spacecraft moves. The widening gap is an interpretation of the view through the window. The simulation exaggerates the speed of the rise.",
+    "rights": "NASA, AS08-14-2383. The exhibit uses NASA Science’s colour image for educational display and an independent AI interpretation. The raw flight film scan is public domain under the archive’s policy. No ASU processed scan is reproduced here. NASA has no affiliation with this project.",
+    "links": [
+      [
+        "NASA Science",
+        "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+      ],
+      [
+        "Apollo 8 account",
+        "https://science.nasa.gov/earth/earth-observatory/earthrise-revisited-82693/"
+      ],
+      [
+        "Orbit reconstruction",
+        "https://svs.gsfc.nasa.gov/4129/"
+      ],
+      [
+        "NASA usage",
+        "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      ],
+      [
+        "Scan policy",
+        "https://tothemoon.ser.asu.edu/about#aup"
+      ],
+      [
+        "Raw film · 1.36 GB TIFF",
+        "https://tothemoon.ser.asu.edu/data_a70/AS08/raw/AS08-14-2383.tif"
+      ]
+    ],
+    "movie": {
+      "provider": "MoveFrame",
+      "spec": "480 × 480 · 24 fps · 5.17 s",
+      "scores": [
+        7,
+        7,
+        5,
+        8,
+        6
+      ],
+      "critique": "The globe stays fully in view. The lighting and sloped horizon remain consistent, but Earth moves up and to the right too quickly. Fine cloud detail softens at this resolution. Two earlier takes had a reversed trajectory and an intrusive watermark, respectively."
+    },
+    "summary": "As Apollo 8 rounded the Moon, Bill Anders photographed Earth above the lunar horizon.",
+    "short": "Earthrise",
+    "story": "On Apollo 8’s fourth orbit, a roll of the spacecraft brought Earth into view. Bill Anders reached for colour film. Above the grey surface of the Moon, the crew could see their entire world at once.",
+    "photo": "pilot/media/earth-original.jpg",
+    "stillPath": "pilot/media/earth.png",
+    "video": "pilot/media/earth.mp4",
+    "thumb": "pilot/media/earth-thumb.jpg",
+    "focus": "55% 57%"
   }
 ];

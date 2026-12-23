@@ -1,12 +1,12 @@
 # History in Motion · Three motion studies
 
-[Visit the pilot gallery](https://paulreverre.github.io/history-in-motion/pilot/) · [Main exhibition](https://paulreverre.github.io/history-in-motion/)
+[Open the three studies on the timeline](https://paulreverre.github.io/history-in-motion/pilot/) · [Main exhibition](https://paulreverre.github.io/history-in-motion/)
 
 ## What you’re seeing
 
 A camera documented one moment in each scene. The next seconds are inventions. Each AI still was generated from a photograph and used as the starting image for a cloud image-to-video model. Original opens the complete archive view. Compare keeps it alongside the AI still or film. The two images sometimes have different edges. The viewer fits both independently so that subject matter remains visible. The films are silent. No sound was recorded with the photographs.
 
-The pilot has its own gallery because only Earthrise was present in the ten-item collection. The original exhibition, its films and its documentary sequence remain intact. For the three studies, select **AI film** to play, then **Compare** to see the original alongside it. Use the arrow keys to move between photographs, C to compare, F for fullscreen and Space to play or pause outside the controls.
+This document records the earlier pilot. Its three films now appear on the [revised timeline](../PRODUCTION.md), and all previous pilot links open the corresponding exhibit. For the three studies, select **AI film** to play, then **Compare** to see the original alongside it. Use the arrow keys to move between photographs, C to compare, F for fullscreen and Space to play or pause outside the controls.
 
 | Watch the study | Cloud generation | Screen copy | Length |
 |---|---|---|---|
