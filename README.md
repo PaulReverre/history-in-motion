@@ -2,6 +2,8 @@
 
 [Visit the exhibition](https://paulreverre.github.io/history-in-motion/)
 
+[Explore the separate three-photograph pilot](https://paulreverre.github.io/history-in-motion/pilot/) · [Production log and review](pilot/PRODUCTION.md)
+
 Ten archival photographs, each paired with a short silent motion study. Every moving image is a reconstruction. Only the source images record what the photographers saw.
 
 ## Visiting

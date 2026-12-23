@@ -87,12 +87,13 @@ $('menu').onclick=() => {
 };
 $('collection').onclick=() => {
   const cards=collection.map((d,i)=>'<button aria-current="'+(index===i)+'">'+thumbnail(d)+'<span class="caps">'+pad(i+1)+' / '+d.year+'</span>'+d.title+'</button>').join('');
-  openPanel('grid','Collection · 1856 – 1968','<h2 id="panelTitle">Ten photographs</h2><div class="grid-list">'+cards+'</div>');
+  openPanel('grid','Collection · 1856 – 1968','<h2 id="panelTitle">Ten photographs</h2><p class="fine"><a href="pilot/index.html">Explore three new colour studies '+ico('arrow-right')+'</a></p><div class="grid-list">'+cards+'</div>');
   panel.querySelectorAll('.grid-list button').forEach((b,i)=>b.onclick=()=>{choose(i);panel.close();});
 };
 $('about').onclick=() => {
   openPanel('about','About the exhibition','<h2 id="panelTitle">History <i>in</i> Motion</h2>'+
     '<p class="intro">What happened in the seconds after the shutter closed?</p><p>These ten photographs span 112 years, from a ship off Normandy to the view from Apollo 8. The exhibition pairs each surviving image with a short, silent AI reconstruction.</p>'+
+    '<p class="fine"><a href="pilot/index.html">Three colour studies · First Flight, Migrant Mother &amp; Earthrise '+ico('arrow-right')+'</a></p>'+
     section('How to look')+'<p>Start with the photograph. Read the exhibit notes for the historical record, then play the imagined scene. In the viewer, choose Compare and drag the divider across the frame. Original shows the complete photograph, including all twelve panels of Muybridge’s card.</p>'+
     section('What the camera recorded')+'<p>The opening images are crops of archival scans. Each film is an interpretation. Movement, timing and changes in detail are synthetic. No clip is historical footage. The exhibit notes identify the model, the source and the choices made for each reconstruction.</p>'+
     section('The screening')+'<p>Documentary mode plays every film once in chronological order at a slower pace, with short captions. Two exhibits depict the Second World War, including the bombing of Nagasaki.</p>'+
@@ -105,7 +106,7 @@ $('notes').onclick=() => {
   const d=collection[index];
   openPanel('notes','Exhibit '+pad(index+1)+' / 10','<h2 id="panelTitle">'+d.title+'</h2><p class="fine">'+d.credit+' · '+d.date+'<br>'+d.location+'</p>'+
     '<button class="original" id="showOriginal" aria-label="View full original photograph"><img src="'+photo(d)+'" alt="'+d.alt+'"></button><p class="fine"><i>'+d.catalogue+'</i><br>'+d.by+'</p>'+
-    '<p class="intro">'+d.summary+'</p>'+section('Historical record')+'<p>'+d.story+'</p>'+
+    '<p class="intro">'+d.summary+'</p>'+(d.slug==='earthrise'?'<p class="fine"><a href="pilot/index.html#earthrise">View the new colour study '+ico('arrow-right')+'</a></p>':'')+section('Historical record')+'<p>'+d.story+'</p>'+
     section('Imagined motion')+'<p>'+d.imagined+'</p><p class="fine">AI-generated reconstruction · '+description(d)+'</p>'+
     '<div class="panel-actions"><button id="seeBoth" class="primary">'+ico('split-horizontal')+'Compare</button><button id="share">'+ico('link')+'Copy exhibit link</button></div>'+
     section('Source and reuse')+'<p class="fine">'+d.rights+'</p><p class="fine">'+link(d.link,d.provider)+link(d.record,'Rights and record')+link(d.scan,'Full scan')+'</p>'+
