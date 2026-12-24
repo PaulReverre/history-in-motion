@@ -2,7 +2,7 @@
 
 [Open the timeline](https://paulreverre.github.io/history-in-motion/) · [Production and film reviews](PRODUCTION.md) · [First Flight production notes](pilot/PRODUCTION.md)
 
-Ten scenes from 1771 to 1993. The collection includes a historic mezzotint and nine photographs. Eight exhibits pair the source with an AI colour study. Two preserve the original colour photography. Documentary mode plays the 6 available silent films in chronological order. The still-only photographs remain on the timeline. The screening includes the D-Day landings and the atomic bombing of Nagasaki.
+Ten scenes from 1771 to 1993. The collection includes a historic mezzotint and nine photographs. Eight exhibits pair the source with an AI colour study. Two preserve the original colour photography. Documentary mode plays the 7 available silent films in chronological order. The still-only photographs remain on the timeline. The screening includes the D-Day landings and the atomic bombing of Nagasaki.
 
 ## Browse the collection
 
@@ -12,7 +12,7 @@ Ten scenes from 1771 to 1993. The collection includes a historic mezzotint and n
 | [1869 · The Last Rail](https://paulreverre.github.io/history-in-motion/#last-rail) | Andrew J. Russell | Wan 2.2 I2V Lightning · colour |
 | [1903 · First Flight](https://paulreverre.github.io/history-in-motion/#first-flight) | John T. Daniels | MiniMax H3 Turbo via Raphael + Wan 2.2 rCM |
 | [1908 · A Little Spinner](https://paulreverre.github.io/history-in-motion/#little-spinner) | Lewis W. Hine | Wan 2.2 · original monochrome study |
-| [1936 · Jesse Owens’ Salute](https://paulreverre.github.io/history-in-motion/#jesse-owens) | Distributed by the Associated Press | Original and AI still |
+| [1936 · Jesse Owens’ Salute](https://paulreverre.github.io/history-in-motion/#jesse-owens) | Distributed by the Associated Press | Wan 2.2 I2V Lightning · colour |
 | [1944 · Into the Jaws of Death](https://paulreverre.github.io/history-in-motion/#omaha-beach) | Robert F. Sargent | Wan 2.2 · original monochrome study |
 | [1945 · Above Nagasaki](https://paulreverre.github.io/history-in-motion/#nagasaki) | Charles Levy | Wan 2.2 · original monochrome study |
 | [1963 · I Have a Dream](https://paulreverre.github.io/history-in-motion/#i-have-a-dream) | National Park Service collection | Wan 2.2 I2V Lightning · colour |

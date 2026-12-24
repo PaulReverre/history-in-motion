@@ -234,8 +234,19 @@ const collection = [
     "photo": "media/owens.jpg",
     "thumb": "media/owens-thumb.jpg",
     "stillPath": "media/owens-colour.png",
-    "video": null,
-    "movie": null,
+    "video": "media/owens.mp4",
+    "movie": {
+      "provider": "Wan 2.2 I2V Lightning",
+      "spec": "688 × 832 · 16 fps · 5.06 s",
+      "scores": [
+        7,
+        9,
+        7,
+        8,
+        7
+      ],
+      "critique": "The three athletes keep the gestures in the photograph. The fabric and distant spectators move gently. Some head movements repeat, fine facial details soften, and the colour study gives Long’s white uniform a pink cast."
+    },
     "title": "Jesse Owens’ Salute",
     "short": "Jesse Owens",
     "year": 1936,
@@ -246,6 +257,7 @@ const collection = [
     "story": "Owens jumped 8.06 metres in the final. Naoto Tajima of Japan, the bronze medallist, stands at the left. Germany’s Luz Long, the silver medallist, gives the Nazi salute at the right. The contrast between the gestures endures in a photograph made during the Olympics that the Nazi regime used for propaganda.",
     "alt": "Jesse Owens salutes from the centre podium with Naoto Tajima on the left and Luz Long on the right.",
     "still": "DDColor estimated the colours of the sportswear, skin tones, leaves and spectators. Look for a pink cast on the white uniform at right. The press photograph records the positions of the three athletes.",
+    "aim": "Wan imagined small changes in expression, folds of fabric and movement in the stands. The film was stabilised using its first frame to hold the athletes’ gestures and the podium still. The photograph cannot tell us what anyone said.",
     "rights": "The supplied copy matches the AP-distributed news photograph. Wikimedia Commons identifies the scan as public domain in the US through publication without a copyright notice. The source’s 11 August date refers to the newspaper copy. The final took place on 4 August.",
     "links": [
       [
@@ -274,6 +286,10 @@ const collection = [
       "colour": [
         1280,
         1562
+      ],
+      "film": [
+        688,
+        832
       ]
     }
   },
