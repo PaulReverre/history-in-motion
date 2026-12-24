@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10110f">
-<meta name="description" content="Travel from 1857 to 1968 through ten photographs. Compare the originals with clearly labelled AI colour studies and short films.">
+<meta name="description" content="Follow ten scenes from 1771 to 1993. Explore historical images, colour reconstructions and short AI films.">
 <meta property="og:title" content="History in Motion">
-<meta property="og:description" content="Ten photographs, from the launch of the Great Eastern to Earthrise. A photographic timeline with original sources and AI reconstructions.">
+<meta property="og:description" content="From iron at the forge to a first Internet login. Explore ten scenes with archival sources and AI reconstructions.">
 <meta property="og:image" content="https://paulreverre.github.io/history-in-motion/pilot/media/flight.png">
 <title>History in Motion</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="museum.css">
+<link rel="stylesheet" href="museum.css?v=1771-1993">
 <script src="icons.js" defer></script>
-<script src="collection.js" defer></script>
-<script src="museum.js" defer></script>
+<script src="collection.js?v=1771-1993" defer></script>
+<script src="museum.js?v=1771-1993" defer></script>
 </head>
 <body>
 <main id="museum">
@@ -30,8 +30,8 @@
   <section aria-label="Selected exhibit" class="hero">
     <div id="screen">
       <div id="projection">
-        <figure id="archiveView" hidden><img id="still" alt=""><figcaption>Original photograph</figcaption></figure>
-        <figure id="newView"><img id="colour" alt="" fetchpriority="high"><video id="movie" playsinline muted preload="metadata" disablepictureinpicture hidden></video><figcaption id="badge">AI reconstruction</figcaption></figure>
+        <figure id="archiveView" hidden><img id="still" alt=""><figcaption id="origin">Original photograph</figcaption></figure>
+        <figure id="newView"><img id="colour" alt="" fetchpriority="high"><video id="movie" playsinline muted preload="auto" disablepictureinpicture hidden></video><figcaption id="badge">AI reconstruction</figcaption></figure>
         <p id="error" role="alert" hidden></p>
       </div>
       <div id="switcher" role="group" aria-label="Choose a version">
@@ -50,7 +50,6 @@
         <div class="right">
           <button id="endTour" hidden><span data-icon="x"></span>End film</button>
           <button id="compare" aria-label="Compare with original" aria-pressed="false"><span data-icon="split-horizontal"></span><span>Compare</span></button>
-          <button id="fit" aria-label="Fit full image"><span data-icon="frame-corners"></span></button>
           <button id="expand" aria-label="Fullscreen"><span data-icon="arrows-out-simple"></span></button>
         </div>
       </div>
@@ -70,7 +69,7 @@
     </article>
   </section>
   <section class="timeline" aria-label="Exhibition timeline">
-    <nav id="rail" aria-label="Choose a photograph by year"></nav>
+    <nav id="rail" aria-label="Choose an exhibit by year"></nav>
   </section>
 </main>
 <dialog id="panel" aria-labelledby="panelTitle">

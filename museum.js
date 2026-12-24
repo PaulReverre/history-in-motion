@@ -1,7 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const ico=name=>icons[name]||'';
-const fillFrame='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M8 12H3m3-3-3 3 3 3m10-3h5m-3-3 3 3-3 3"/></svg>';
 const pad=n=>String(n).padStart(2,'0');
 const panel=$('panel'), screenEl=$('screen'), video=$('movie'), rail=$('rail'), seek=$('seek');
 const count=collection.length;
@@ -10,10 +9,10 @@ const versions=[...document.querySelectorAll('[data-view]')];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const labels=['Photorealism','Historical fidelity','Motion realism','Temporal consistency','Visual quality'];
 const site='https://paulreverre.github.io/history-in-motion/';
-let index, item, view='film', pair=false, tour=false, cover=false, failure=false, serial=0, start, toast;
+let index, item, view='film', pair=false, tour=false, failure=false, serial=0, start, toast;
 for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=ico(el.dataset.icon);
 const title=d=>d.year+' · '+d.title;
-const yearLabel=d=>d.year===1936?'<small>'+(d.slug==='jesse-owens'?'Aug':'Mar')+'</small> '+d.year:d.year;
+const yearLabel=d=>d.year;
 const thumb=d=>'<img src="'+d.thumb+'" style="object-position:'+d.focus+'" alt="">';
 function fromHash(){
   const slug=location.hash.slice(1);
@@ -50,6 +49,24 @@ function transport(){
   $('play').setAttribute('aria-label',running?'Pause film':replay?'Replay film':'Play film');
   $('play').title=$('play').getAttribute('aria-label');
 }
+// The frame follows each source. Two comparisons share a height on desktop
+// or a width on a phone, even when the source and film have different ratios.
+const phone=matchMedia('(max-width:570px)');
+function sizeFrame(){
+  if(!item)return;
+  function ratio(kind){
+    const dims=item.dimensions[kind]||item.dimensions.colour||item.dimensions.archive;
+    return dims[0]/dims[1];
+  }
+  const a=ratio('archive');
+  const b=view==='film'&&video.readyState>=1&&video.videoHeight ? video.videoWidth/video.videoHeight : ratio(view);
+  const separate=pair&&phone.matches&&(!isFull()||innerHeight>innerWidth);
+  const aspect=pair?(separate?1/(1/a+1/b):a+b):b;
+  screenEl.classList.toggle('stack',separate);
+  screenEl.style.setProperty('--shape',String(aspect));
+  $('archiveView').style.setProperty('--part',String(a));
+  $('newView').style.setProperty('--part',String(b));
+}
 function draw(){
   const moving=view==='film'&&!!item.video;
   const archive=view==='archive';
@@ -59,7 +76,11 @@ function draw(){
   $('colour').hidden=moving;
   video.hidden=!moving;
   $('badge').textContent=moving?'AI reconstruction':'AI colour study';
-  $('switcher').hidden=tour;
+  const single=!item.video&&!item.stillPath;
+  $('origin').textContent=item.medium==='Mezzotint'?'Original mezzotint':single?'Original colour':'Original photograph';
+  $('switcher').hidden=tour||single;
+  screenEl.classList.toggle('only',single);
+  sizeFrame();
   $('compare').hidden=tour||(!item.video&&!item.stillPath);
   setPressed($('compare'),pair);
   $('compare').setAttribute('aria-label',pair?'End comparison':'Compare with original');
@@ -70,13 +91,6 @@ function draw(){
   screenEl.classList.toggle('paired',pair);
   screenEl.classList.toggle('static',!moving);
   screenEl.classList.toggle('playable',moving&&!failure);
-  screenEl.classList.toggle('cover',cover&&!archive&&!pair&&!tour);
-  screenEl.style.setProperty('--height',screenEl.clientHeight+'px');
-  $('fit').hidden=pair||archive||isFull()||tour;
-  $('fit').title=cover?'Show entire frame':'Fill viewer';
-  $('fit').setAttribute('aria-label',$('fit').title);
-  setPressed($('fit'),cover);
-  $('fit').innerHTML=cover?ico('frame-corners'):fillFrame;
   $('fullCaption').hidden=!isFull()||!tour;
   $('fullCaption').innerHTML='<span>'+title(item)+' · '+item.summary+'</span>';
   $('expand').innerHTML=ico(isFull()?'arrows-in-simple':'arrows-out-simple');
@@ -104,7 +118,6 @@ function choose(n,{replace=true,mode='film',autoplay=false,keepPair=false}={}){
   view=mode==='film'&&!item.video?'colour':mode;
   if(view==='colour'&&!item.stillPath)view='archive';
   pair=keepPair&&view!=='archive';
-  cover=item.slug==='first-flight'&&!tour;
   if(replace&&location.hash!=='#'+item.slug)history.replaceState(null,'','#'+item.slug);
   document.title=item.title+' · History in Motion';
   $('number').textContent=pad(index+1);
@@ -115,16 +128,9 @@ function choose(n,{replace=true,mode='film',autoplay=false,keepPair=false}={}){
   $('still').src=item.photo;$('still').alt=item.alt;
   $('colour').alt='AI colour study. '+item.alt;
   if(item.stillPath)$('colour').src=item.stillPath;else $('colour').removeAttribute('src');
-  screenEl.style.setProperty('--focus',item.focus);
-  $('archiveView').style.setProperty('--backdrop','url("'+item.photo+'")');
-  const bw=['little-spinner','omaha-beach','nagasaki'].includes(item.slug);
-  $('newView').style.setProperty('--backdrop','url("'+(item.stillPath||item.photo)+'")');
-  video.removeAttribute('poster');video.removeAttribute('src');
+  video.removeAttribute('src');
   video.setAttribute('aria-label',item.title+' · Silent AI reconstruction');
-  if(item.video){
-    if(!bw&&item.stillPath)video.poster=item.stillPath;else video.poster=item.photo;
-    video.src=item.video;
-  }
+  if(item.video)video.src=item.video;
   video.load();
   [...rail.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
   track(!replace);
@@ -132,7 +138,7 @@ function choose(n,{replace=true,mode='film',autoplay=false,keepPair=false}={}){
   if(view==='film'&&autoplay)playFilm();
 }
 function manual(n){
-  const keep=view==='archive'?'archive':view==='colour'&&item.video?'colour':'film';
+  const keep=view==='archive'&&(item.video||item.stillPath)?'archive':view==='colour'&&item.video?'colour':'film';
   const autoplay=!video.paused&&view==='film';
   if(tour){tour=false;choose(n,{autoplay});return;}
   choose(n,{mode:keep,autoplay,keepPair:pair});
@@ -147,7 +153,7 @@ function display(mode){
   view=mode;draw();if(view==='film')playFilm();
 }
 function togglePair(){
-  if(tour)return;
+  if(tour||(!item.stillPath&&!item.video))return;
   if(view==='archive')view=item.stillPath?'colour':'film';
   pair=!pair;draw();
 }
@@ -169,14 +175,15 @@ async function expand(){
 [...rail.children].forEach((b,i)=>b.onclick=()=>manual(i));
 for(const b of versions)b.onclick=()=>display(b.dataset.view);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('fit').onclick=()=>{cover=!cover;draw();};
 $('expand').onclick=expand;
 $('play').onclick=video.onclick=togglePlay;
 $('compare').onclick=togglePair;
 $('documentary').onclick=documentary;
 $('endTour').onclick=stopTour;
 seek.oninput=()=>{if(Number.isFinite(video.duration)){video.currentTime=video.duration*Number(seek.value)/1000;progress();}};
-video.ontimeupdate=video.onloadedmetadata=video.ondurationchange=progress;
+video.ontimeupdate=video.ondurationchange=progress;
+video.onloadedmetadata=()=>{sizeFrame();progress();};
+window.addEventListener('resize',()=>{sizeFrame();track(true);});
 video.onpause=video.onplay=transport;
 video.onended=()=>{
   if(tour){
@@ -188,7 +195,6 @@ video.onended=()=>{
 };
 video.onerror=()=>{if(video.error&&video.hasAttribute('src')){failure=true;tour=false;draw();}};
 document.addEventListener('fullscreenchange',draw);
-window.addEventListener('resize',()=>{track(true);screenEl.style.setProperty('--height',screenEl.clientHeight+'px');});
 window.addEventListener('hashchange',()=>{panel.close();tour=false;choose(fromHash(),{replace:false});});
 $('projection').addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
 $('projection').addEventListener('touchend',e=>{
@@ -209,26 +215,26 @@ function openPanel(name,title,body,grid=false){
 }
 function showCollection(){
   const cards=collection.map((d,i)=>'<button aria-current="'+(index===i)+'">'+thumb(d)+'<small>'+d.date+'</small>'+d.title+'</button>').join('');
-  openPanel('Collection · 1857 – 1968','Ten photographs','<div class="grid-list">'+cards+'</div>',true);
+  openPanel('Collection · 1771 – 1993','Ten scenes','<div class="grid-list">'+cards+'</div>',true);
   document.querySelectorAll('.grid-list button').forEach((b,i)=>b.onclick=()=>{panel.close();manual(i);});
 }
 function showAbout(){
   openPanel('About the exhibition','History <i>in</i> Motion',
-   '<p>Start with a photograph. Then look for the moments that the photographer could never have recorded in a single frame.</p>'+
-   '<h3>What is real?</h3><p>Original shows an archival photograph or a published reproduction. AI still shows a reconstruction. The colours, faces and small details can differ from the source. Every film imagines motion. None of these silent clips is historical footage.</p>'+
-   '<h3>Using the timeline</h3><p>Choose a year or swipe across the picture. Compare places the photograph beside the chosen reconstruction. Read more opens the history, sources and film review. The opening view of First Flight is cropped. Use the frame control or fullscreen for the entire composition.</p>'+
+   '<p>A hammer poised above an anvil. A hand on a keyboard. Ten scenes trace changes in the way people work, travel and communicate.</p>'+
+   '<h3>What is real?</h3><p>Original shows a historic print or photograph. The first exhibit is a mezzotint from 1771, before the invention of photography. AI still shows a reconstruction. The colours, faces and small details can differ from the source. Every film imagines motion. None of these silent clips is historical footage.</p>'+
+   '<h3>Using the timeline</h3><p>Choose a year or swipe across the picture. Compare pairs a source with its reconstruction when one is available. Each frame fits the entire image. Read more opens the history, sources and any film review.</p>'+
    '<h3>Documentary mode</h3><p>Watch the '+films.length+' available films in date order. The screening includes the Normandy landings and the cloud above Nagasaki. Still-only exhibits remain on the timeline.</p>'+
    '<h3>Keyboard</h3><p>Use the left and right arrows to change dates, Space for playback, C to compare, F for fullscreen and Escape to close.</p>'+
-   '<h3>Credits</h3><p>Source and rights notes appear with each photograph. The exhibition is noncommercial. The First Flight film includes footage made under Raphael’s free terms.</p>'+
+   '<h3>Credits</h3><p>Source and rights notes appear with each exhibit. The exhibition is noncommercial. The First Flight film includes footage made under Raphael’s free terms.</p>'+
    link(location.protocol==='file:'?'PRODUCTION.md':'https://github.com/PaulReverre/history-in-motion/blob/main/PRODUCTION.md','Production record')+link('https://github.com/PaulReverre/history-in-motion','Project files'));
 }
 function notes(){
   const d=item,m=d.movie;
   const score=m?.scores?'<dl>'+labels.map((l,i)=>'<div><dt>'+l+'</dt><dd>'+m.scores[i]+' / 10</dd></div>').join('')+'</dl><p>'+m.critique+'</p>':'';
-  const film=m?'<h3>Imagined motion</h3><p>'+d.aim+'</p><p class="credit">'+m.provider+' · '+m.spec+'</p>'+(score?'<details><summary>Film review</summary>'+score+'</details>':''):'<p class="credit">This exhibit has an archival photograph and a colour study. No film is on display.</p>';
+  const film=m?'<h3>Imagined motion</h3><p>'+d.aim+'</p><p class="credit">'+m.provider+' · '+m.spec+'</p>'+(score?'<details><summary>Film review</summary>'+score+'</details>':''):d.stillPath?'<p class="credit">This exhibit includes a source and a colour study only.</p>':'<p class="credit">Original colour photograph. Displayed without AI reconstruction.</p>';
   openPanel('Exhibit '+pad(index+1)+' / '+pad(count),d.title,
     '<p class="credit">'+d.date+' · '+d.location+'<br>'+d.credit+'</p>'+
-    '<button class="original" id="showOriginal" aria-label="View full original photograph"><img src="'+d.photo+'" alt="'+d.alt+'"></button>'+
+    '<button class="original" id="showOriginal" aria-label="View full original"><img src="'+d.photo+'" alt="'+d.alt+'"></button>'+
     '<h3>Historical record</h3><p>'+d.story+'</p>'+(d.archive?'<p>'+d.archive+'</p>':'')+
     (d.stillPath?'<h3>AI colour study</h3><p>'+d.still+'</p>':'')+film+
     '<h3>Sources and reuse</h3><p class="credit">'+d.rights+'</p>'+d.links.map(([t,url])=>link(url,t)).join(' ')+

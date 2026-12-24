@@ -1,37 +1,53 @@
 const collection = [
   {
-    "slug": "the-great-chains",
-    "photo": "media/chains.jpg",
-    "thumb": "media/chains-thumb.jpg",
-    "stillPath": "media/chains-colour.png",
+    "slug": "the-blacksmith",
+    "photo": "media/blacksmith.jpg",
+    "thumb": "media/blacksmith-thumb.jpg",
+    "stillPath": "media/blacksmith-colour.png",
     "video": null,
     "movie": null,
-    "title": "The Great Chains",
-    "short": "The Great Chains",
-    "year": 1857,
-    "date": "November 1857",
-    "location": "Millwall, London",
-    "credit": "Robert Howlett · Albumen print from a glass negative",
-    "summary": "Isambard Kingdom Brunel stands in the mud before the chains built to restrain the launch of the Great Eastern.",
-    "story": "The links behind Brunel wound around enormous drums to control the ship as it slipped towards the Thames. Robert Howlett photographed the engineer with his hands in his pockets, a cigar in his mouth and mud on his trousers. The scale of the ship comes through without a glimpse of its hull.",
-    "alt": "Brunel wears a tall hat and stands in front of enormous iron chain links.",
-    "still": "The model inferred the rust, dark wool, brass watch chain and complexion. The facial features, clothing folds and metal surfaces are interpretations.",
-    "rights": "The supplied portrait is a copy of Howlett’s nineteenth-century photograph, in the public domain in the United States. The museum records below document the work and related prints.",
+    "title": "The Blacksmith",
+    "short": "The Blacksmith",
+    "year": 1771,
+    "date": "1771",
+    "location": "England",
+    "medium": "Mezzotint",
+    "credit": "Richard Earlom, after Joseph Wright of Derby · The Cleveland Museum of Art, 1995.69",
+    "summary": "A smith raises his hammer above the glowing iron. At his elbow, a boy covers his ears.",
+    "story": "On the anvil, one man steadies a hot bar while another prepares to strike. In the shadows at the left, men tend to a horse by candlelight.",
+    "archive": "In 1771, the year this print appeared, Richard Arkwright built a water-powered cotton mill at Cromford. The Industrial Revolution was gathering pace. Here, the men still set the rhythm of the work with their hands. Earlom used mezzotint, a printmaking process especially suited to deep blacks and pools of light, to reproduce Joseph Wright’s painting.",
+    "alt": "Three men work around a bright iron bar. A smith lifts a hammer as one of two boys covers his ears. A horse stands at the left.",
+    "still": "This interpretation turns a printed scene into a photographic one. The hammer, anvil and onlookers follow the mezzotint. The model imagined faces, fabric, fine tools and the colour of the light. The inscription and paper margins remain visible in Original.",
+    "rights": "The Cleveland Museum of Art, The Blacksmith, 1771, 1995.69. The museum makes this public-domain image available under CC0. The colour reconstruction is by History in Motion.",
     "links": [
       [
-        "Metropolitan Museum of Art",
-        "https://www.metmuseum.org/art/collection/search/283083"
+        "Museum record",
+        "https://www.clevelandart.org/art/1995.69"
       ],
       [
-        "Science Museum Group",
-        "https://collection.sciencemuseumgroup.org.uk/objects/co16803/portrait-of-isambard-kingdom-brunel"
+        "Master scan · TIFF",
+        "https://openaccess-cdn.clevelandart.org/1995.69/1995.69_full.tif"
       ],
       [
-        "Full scan",
-        "https://images.metmuseum.org/CRDImages/ph/original/DT238395.jpg"
+        "Open access",
+        "https://www.clevelandart.org/open-access"
+      ],
+      [
+        "Cromford Mills",
+        "https://www.cromfordmills.org.uk/about/our-history/"
       ]
     ],
-    "focus": "50% 24%"
+    "focus": "54% 65%",
+    "dimensions": {
+      "archive": [
+        2443,
+        3400
+      ],
+      "colour": [
+        1122,
+        1402
+      ]
+    }
   },
   {
     "slug": "last-rail",
@@ -77,7 +93,21 @@ const collection = [
     "short": "The Last Rail",
     "summary": "Two crews raise a toast where the tracks of the first US transcontinental railroad met.",
     "still": "The engine paintwork, textiles and sky are inferred. The original exposure blurred some figures. AI supplied faces and stitching in those areas.",
-    "focus": "50% 44%"
+    "focus": "50% 44%",
+    "dimensions": {
+      "archive": [
+        2560,
+        1948
+      ],
+      "colour": [
+        1438,
+        1094
+      ],
+      "film": [
+        832,
+        640
+      ]
+    }
   },
   {
     "id": "flight",
@@ -131,7 +161,21 @@ const collection = [
     "stillPath": "pilot/media/flight.png",
     "video": "pilot/media/flight.mp4",
     "thumb": "pilot/media/flight-thumb.jpg",
-    "focus": "50% 42%"
+    "focus": "50% 42%",
+    "dimensions": {
+      "archive": [
+        2600,
+        1874
+      ],
+      "colour": [
+        1557,
+        1010
+      ],
+      "film": [
+        832,
+        480
+      ]
+    }
   },
   {
     "slug": "little-spinner",
@@ -169,69 +213,21 @@ const collection = [
     "short": "A Little Spinner",
     "summary": "Lewis Hine photographed a young worker between two rows of spinning machines in a South Carolina cotton mill.",
     "still": "Daylight picks out the spools and fallen cotton. The colours, dress details and facial features are inferred. The earlier film uses the monochrome photograph.",
-    "focus": "53% 50%"
-  },
-  {
-    "id": "mother",
-    "slug": "migrant-mother",
-    "title": "Migrant Mother",
-    "year": 1936,
-    "theme": "Human gesture",
-    "date": "March 1936",
-    "location": "Nipomo, California",
-    "credit": "Dorothea Lange · Library of Congress",
-    "alt": "Florence Owens Thompson touches her cheek. Two children lean into her shoulders and an infant lies across her lap.",
-    "context": "When the pea crop failed, families looking for work were stranded in Nipomo. Dorothea Lange made several exposures of Florence Owens Thompson and her children. In this close view only the mother looks out.",
-    "archive": "The dark border frames the nitrate negative. A thumb by the tent pole at lower right was retouched out in the 1930s. The Library’s earlier print preserves it.",
-    "still": "The model inferred the brown canvas, the colours of the worn clothes and the skin tones. It removed the negative border and deepened lines around the eyes. The direction of the light follows the open shelter.",
-    "aim": "The camera holds on the family. The blinks and fingers pressing the cheek are imagined. Watch the hand as it moves back and forth more regularly than a resting hand would.",
-    "rights": "Library of Congress, LC-USF34-009058-C. Lange made the photograph on assignment for the federal Resettlement Administration. The Library lists no known restrictions on these government images. The archive view shows the surviving retouched negative.",
-    "links": [
-      [
-        "Negative record",
-        "https://www.loc.gov/pictures/item/2017762891/"
+    "focus": "53% 50%",
+    "dimensions": {
+      "archive": [
+        2560,
+        1893
       ],
-      [
-        "Lange’s assignment",
-        "https://guides.loc.gov/migrant-mother"
+      "colour": [
+        1459,
+        1078
       ],
-      [
-        "The series and early print",
-        "https://guides.loc.gov/migrant-mother/images/"
-      ],
-      [
-        "Earlier print · 121 MB TIFF",
-        "https://tile.loc.gov/storage-services/master/pnp/ppmsca/23800/23845u.tif"
-      ],
-      [
-        "Rights statement",
-        "https://www.loc.gov/rr/print/res/071_fsab.html"
-      ],
-      [
-        "Negative · 59 MB TIFF",
-        "https://tile.loc.gov/storage-services/master/pnp/fsa/8b29000/8b29500/8b29516u.tif"
+      "film": [
+        832,
+        608
       ]
-    ],
-    "movie": {
-      "provider": "FreeGenVideo",
-      "spec": "768 × 960 · 24 fps · 5.17 s",
-      "scores": [
-        8,
-        7,
-        5,
-        7,
-        8
-      ],
-      "critique": "The eyes and fingers hold their shape, and the sleeping infant remains in place. Several tight blinks and a repeating hand movement make the performance look rehearsed. The cheek compresses and the fine wrinkles soften as her hand moves."
-    },
-    "summary": "Dorothea Lange photographed Florence Owens Thompson and her children in a California camp after the pea crop failed.",
-    "short": "Migrant Mother",
-    "story": "When the pea crop failed, families looking for work were stranded in Nipomo. Dorothea Lange made several exposures of Florence Owens Thompson and her children. In this close view only the mother looks out.",
-    "photo": "pilot/media/mother-original.jpg",
-    "stillPath": "pilot/media/mother.png",
-    "video": "pilot/media/mother.mp4",
-    "thumb": "pilot/media/mother-thumb.jpg",
-    "focus": "50% 33%"
+    }
   },
   {
     "slug": "jesse-owens",
@@ -269,7 +265,17 @@ const collection = [
         "https://encyclopedia.ushmm.org/content/en/article/the-nazi-olympics-berlin-1936"
       ]
     ],
-    "focus": "49% 39%"
+    "focus": "49% 39%",
+    "dimensions": {
+      "archive": [
+        1280,
+        1562
+      ],
+      "colour": [
+        1280,
+        1562
+      ]
+    }
   },
   {
     "slug": "omaha-beach",
@@ -307,7 +313,21 @@ const collection = [
     "short": "Omaha Beach",
     "summary": "From inside a landing craft, Robert Sargent watched US troops wade towards Omaha Beach on D-Day.",
     "still": "The colour study interprets the landing craft, surf and olive uniforms in subdued daylight. The earlier film uses the monochrome photograph.",
-    "focus": "50% 51%"
+    "focus": "50% 51%",
+    "dimensions": {
+      "archive": [
+        2560,
+        2061
+      ],
+      "colour": [
+        1398,
+        1125
+      ],
+      "film": [
+        832,
+        672
+      ]
+    }
   },
   {
     "slug": "nagasaki",
@@ -345,7 +365,21 @@ const collection = [
     "short": "Above Nagasaki",
     "summary": "An airman photographed the cloud above Nagasaki after the United States dropped an atomic bomb on the city.",
     "still": "The blue sky and tones of ash and vapour are estimates. The cloud edges were reconstructed. The earlier film uses the monochrome photograph.",
-    "focus": "50% 24%"
+    "focus": "50% 24%",
+    "dimensions": {
+      "archive": [
+        2143,
+        2560
+      ],
+      "colour": [
+        1147,
+        1372
+      ],
+      "film": [
+        704,
+        832
+      ]
+    }
   },
   {
     "slug": "i-have-a-dream",
@@ -403,68 +437,118 @@ const collection = [
         "https://kinginstitute.stanford.edu/i-have-dream"
       ]
     ],
-    "focus": "63% 35%"
+    "focus": "63% 35%",
+    "dimensions": {
+      "archive": [
+        3840,
+        2534
+      ],
+      "colour": [
+        1543,
+        1019
+      ],
+      "film": [
+        832,
+        544
+      ]
+    }
   },
   {
-    "id": "earth",
-    "slug": "earthrise",
-    "title": "Earthrise",
-    "year": 1968,
-    "theme": "Orbital motion",
-    "date": "24 December 1968",
-    "location": "Lunar orbit",
-    "credit": "Bill Anders · NASA, Apollo 8",
-    "alt": "A small, partially lit blue Earth hangs over the sloping grey lunar horizon against black space.",
-    "context": "On Apollo 8’s fourth orbit, a roll of the spacecraft brought Earth into view. Bill Anders reached for colour film. Above the grey surface of the Moon, the crew could see their entire world at once.",
-    "archive": "The original exposure was already in colour. A small blue Earth floats above a diagonal horizon. The black between them makes even a slight change in their separation easy to see.",
-    "still": "The model preserved the planet’s size and phase but increased contrast in the lunar terrain. Some craters and cloud edges differ from the NASA frame. The photograph needed no colourisation.",
-    "aim": "Earth rises as the spacecraft moves. The widening gap is an interpretation of the view through the window. The simulation exaggerates the speed of the rise.",
-    "rights": "NASA, AS08-14-2383. The exhibit uses NASA Science’s colour image for educational display and an independent AI interpretation. The raw flight film scan is public domain under the archive’s policy. No ASU processed scan is reproduced here. NASA has no affiliation with this project.",
+    "slug": "aldrin",
+    "photo": "media/aldrin.jpg",
+    "thumb": "media/aldrin-thumb.jpg",
+    "stillPath": null,
+    "video": null,
+    "movie": null,
+    "title": "Buzz Aldrin on the Moon",
+    "short": "Buzz Aldrin",
+    "year": 1969,
+    "date": "21 July 1969 · UTC",
+    "location": "Sea of Tranquility",
+    "medium": "Colour photograph",
+    "credit": "Neil Armstrong · NASA, Apollo 11, AS11-40-5903",
+    "summary": "Look into Buzz Aldrin’s visor and you can see Neil Armstrong taking the photograph.",
+    "story": "Two people appear in this photograph of the first moonwalk. One stands in the sunlight. The other appears in the gold visor, near the lunar module Eagle. Deep boot prints cross the dust in the foreground.",
+    "archive": "Eagle landed on 20 July. By the time Armstrong and Aldrin stepped outside, it was 21 July in universal time, still the evening of the 20th in Houston. Armstrong framed the top of Aldrin’s life-support equipment right against the edge of the film. For an early press release, NASA added black sky above it. This scan keeps the tight framing.",
+    "alt": "Buzz Aldrin in a white spacesuit casts a long shadow across the lunar surface, with Armstrong and the lunar module reflected in his visor.",
+    "rights": "NASA photograph by Neil Armstrong, AS11-40-5903. Shown in its original colour for educational use under NASA’s media guidelines. No NASA or astronaut endorsement is implied.",
     "links": [
       [
-        "NASA Science",
-        "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/"
+        "NASA photograph",
+        "https://images.nasa.gov/details/as11-40-5903"
       ],
       [
-        "Apollo 8 account",
-        "https://science.nasa.gov/earth/earth-observatory/earthrise-revisited-82693/"
+        "Full scan",
+        "https://images-assets.nasa.gov/image/as11-40-5903/as11-40-5903~orig.jpg"
       ],
       [
-        "Orbit reconstruction",
-        "https://svs.gsfc.nasa.gov/4129/"
+        "The visor reflection",
+        "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a11_h_40_5903.html"
       ],
       [
-        "NASA usage",
+        "Mission chronology",
+        "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo11info.html"
+      ],
+      [
+        "Frame history",
+        "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11-5903history.html"
+      ],
+      [
+        "NASA media guidelines",
         "https://www.nasa.gov/nasa-brand-center/images-and-media/"
-      ],
-      [
-        "Scan policy",
-        "https://tothemoon.ser.asu.edu/about#aup"
-      ],
-      [
-        "Raw film · 1.36 GB TIFF",
-        "https://tothemoon.ser.asu.edu/data_a70/AS08/raw/AS08-14-2383.tif"
       ]
     ],
-    "movie": {
-      "provider": "MoveFrame",
-      "spec": "480 × 480 · 24 fps · 5.17 s",
-      "scores": [
-        7,
-        7,
-        5,
-        8,
-        6
+    "focus": "50% 24%",
+    "dimensions": {
+      "archive": [
+        5189,
+        5067
+      ]
+    }
+  },
+  {
+    "slug": "first-login",
+    "photo": "media/login.jpg",
+    "thumb": "media/login-thumb.jpg",
+    "stillPath": null,
+    "video": null,
+    "movie": null,
+    "title": "A First Login",
+    "short": "A First Login",
+    "year": 1993,
+    "date": "1993",
+    "location": "Chicago, Illinois",
+    "medium": "Colour photograph",
+    "credit": "Phillip Capper collection · University of Illinois Chicago",
+    "summary": "In a Chicago office, Phillip Capper sits down at a desktop computer to log on to the Internet for the first time.",
+    "story": "There is a chalkboard behind him and an empty chair beside him. Capper preserved this photograph of his first connection in his office at the University of Illinois Chicago. The screen is too dark to tell us what he saw.",
+    "archive": "The Internet had linked computers for years by the time Capper logged on. In April 1993, CERN put its World Wide Web software in the public domain, making it easier for people to set up sites and share information over those connections. Capper’s photograph records what that change could look like at a single desk.",
+    "alt": "A man in a white shirt sits at a beige computer, his hand on the keyboard. A chalkboard and papers line the office wall.",
+    "rights": "“What’s the Internet? Chicago 1993”, shared by Phillip Capper under CC BY 2.0. The archive credits Capper and does not identify who operated the camera. The 1993 date comes from his title. The digital file is dated 2005. The original colour image is shown unchanged, with a smaller navigation thumbnail.",
+    "links": [
+      [
+        "Phillip Capper on Flickr",
+        "https://www.flickr.com/photos/42033648@N00/20442416"
       ],
-      "critique": "The globe stays fully in view. The lighting and sloped horizon remain consistent, but Earth moves up and to the right too quickly. Fine cloud detail softens at this resolution. Two earlier takes had a reversed trajectory and an intrusive watermark, respectively."
-    },
-    "summary": "As Apollo 8 rounded the Moon, Bill Anders photographed Earth above the lunar horizon.",
-    "short": "Earthrise",
-    "story": "On Apollo 8’s fourth orbit, a roll of the spacecraft brought Earth into view. Bill Anders reached for colour film. Above the grey surface of the Moon, the crew could see their entire world at once.",
-    "photo": "pilot/media/earth-original.jpg",
-    "stillPath": "pilot/media/earth.png",
-    "video": "pilot/media/earth.mp4",
-    "thumb": "pilot/media/earth-thumb.jpg",
-    "focus": "55% 57%"
+      [
+        "Image record",
+        "https://commons.wikimedia.org/wiki/File:What%27s_the_Internet%3F_Chicago_1993_(20442416).jpg"
+      ],
+      [
+        "CC BY 2.0",
+        "https://creativecommons.org/licenses/by/2.0/"
+      ],
+      [
+        "CERN on releasing the Web",
+        "https://home.cern/science/computing/the-birth-of-the-web/licensing-web"
+      ]
+    ],
+    "focus": "46% 54%",
+    "dimensions": {
+      "archive": [
+        1679,
+        1067
+      ]
+    }
   }
 ];
